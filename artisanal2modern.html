@@ -1,0 +1,4192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Primary SEO Meta Tags -->
+  <title>من الحداد للصناعي — محاكاة تسيير المؤسسة الجزائرية</title>
+  <meta name="description" content="محاكاة تفاعلية ملهمة لمساعدة أصحاب الشركات الجزائرية على الانتقال من الإدارة العشوائية (الحداد) إلى الأنظمة المستدامة (الصناعي) بناء على تجارب سي عبد المالك شتى.">
+  <meta name="keywords" content="تسيير, الجزائر, مقاولاتية, شركات ناشئة, إدارة, WEBSCALE, Abdelmalek Chta">
+  <meta name="author" content="WEBSCALE & Antigravity">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="من الحداد للصناعي — محاكاة تسيير المؤسسة الجزائرية">
+  <meta property="og:description" content="محاكاة تفاعلية ملهمة لمساعدة أصحاب الشركات الجزائرية على الانتقال من الإدارة العشوائية (الحداد) إلى الأنظمة المستدامة (الصناعي).">
+  
+  <!-- Stylesheet -->
+  <style>
+/* ==========================================================================
+   Import Google Fonts
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================================================================
+   Design System & Variable Tokens
+   ========================================================================== */
+:root {
+  /* Color Palette - Premium Dark Mode */
+  --bg-gradient: radial-gradient(circle at top, #0f172a 0%, #020617 100%);
+  --bg-main: #020617;
+  --surface: rgba(30, 41, 59, 0.45);
+  --surface-hover: rgba(30, 41, 59, 0.7);
+  --surface-solid: #0f172a;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-active: rgba(16, 185, 129, 0.4);
+  
+  --primary: #10b981; /* Emerald Green */
+  --primary-hover: #059669;
+  --primary-glow: rgba(16, 185, 129, 0.15);
+  
+  --accent: #3b82f6; /* Slate Blue */
+  --accent-glow: rgba(59, 130, 246, 0.15);
+  
+  --warning: #f59e0b; /* Amber */
+  --warning-glow: rgba(245, 158, 11, 0.15);
+  
+  --danger: #ef4444; /* Ruby Red */
+  --danger-glow: rgba(239, 68, 68, 0.15);
+  
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-subtle: #64748b;
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.4);
+  
+  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-arabic: 'Cairo', sans-serif;
+  --font-latin: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ==========================================================================
+   Resets and Base Styling
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-main);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-latin);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.rtl {
+  font-family: var(--font-arabic);
+  direction: rtl;
+}
+
+/* ==========================================================================
+   Typography Helpers
+   ========================================================================== */
+h1, h2, h3, h4 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+body.rtl h1, body.rtl h2, body.rtl h3, body.rtl h4 {
+  letter-spacing: 0;
+}
+
+/* ==========================================================================
+   Layout Containers
+   ========================================================================== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Navigation Bar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+  z-index: 10;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  font-size: 24px;
+  background: var(--primary-glow);
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--primary);
+  box-shadow: 0 0 12px var(--primary-glow);
+}
+
+.logo-text {
+  font-size: 20px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffffff 0%, var(--text-muted) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.controls-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Toggle Switches & Buttons */
+.btn-toggle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.btn-toggle:hover {
+  background: var(--surface-hover);
+  border-color: var(--text-muted);
+}
+
+.btn-toggle.active {
+  background: var(--primary-glow);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   Screen: Intro
+   ========================================================================== */
+.screen-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  text-align: center;
+  padding: 40px 20px;
+  position: relative;
+}
+
+.intro-badge {
+  background: var(--primary-glow);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  letter-spacing: 0.05em;
+  box-shadow: 0 0 16px var(--primary-glow);
+}
+
+.intro-title {
+  font-size: 48px;
+  font-weight: 900;
+  margin-bottom: 16px;
+  line-height: 1.2;
+  background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.rtl .intro-title {
+  font-size: 54px;
+}
+
+.intro-subtitle {
+  font-size: 18px;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin-bottom: 32px;
+}
+
+.intro-desc {
+  font-size: 16px;
+  color: var(--text-subtle);
+  max-width: 500px;
+  margin-bottom: 40px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #020617;
+  border: none;
+  padding: 16px 40px;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: var(--radius);
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-primary:hover {
+  background: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(16, 185, 129, 0.45);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.powered-by {
+  margin-top: 60px;
+  font-size: 13px;
+  color: var(--text-subtle);
+}
+
+.powered-by span {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Animated background bubbles */
+.bg-bubbles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -100px;
+  background: rgba(16, 185, 129, 0.03);
+  border-radius: 50%;
+  animation: floatUp 15s infinite linear;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+/* ==========================================================================
+   Screen: Setup (Industry Selection)
+   ========================================================================== */
+.screen-setup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-grow: 1;
+  padding: 40px 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+.industry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  width: 100%;
+  max-width: 900px;
+  margin-bottom: 40px;
+}
+
+.industry-card {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.industry-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: transparent;
+  transition: var(--transition);
+}
+
+.industry-card:hover {
+  background: var(--surface-hover);
+  border-color: var(--primary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.industry-card:hover::before {
+  background: var(--primary);
+}
+
+.ind-icon {
+  font-size: 36px;
+  width: 64px;
+  height: 64px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.industry-card:hover .ind-icon {
+  background: var(--primary-glow);
+  border-color: var(--primary);
+  transform: scale(1.05);
+}
+
+.ind-name {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.ind-tagline {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.ind-sit {
+  font-size: 14px;
+  color: var(--text-subtle);
+  line-height: 1.6;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  flex-grow: 1;
+}
+
+/* ==========================================================================
+   Screen: Simulation Panel (Main Gameplay)
+   ========================================================================== */
+.sim-layout {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 24px;
+  align-items: start;
+  flex-grow: 1;
+}
+
+/* Sidebar Stats & Metrics */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-title {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  letter-spacing: 0.05em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.month-badge {
+  background: var(--accent);
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.kpi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kpi-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kpi-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.kpi-label {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kpi-value {
+  font-weight: 800;
+}
+
+.kpi-progress {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 100px;
+  overflow: hidden;
+  position: relative;
+}
+
+.kpi-fill {
+  height: 100%;
+  border-radius: 100px;
+  background: var(--primary);
+  width: 0%;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.kpi-fill.accent { background: var(--accent); }
+.kpi-fill.warning { background: var(--warning); }
+.kpi-fill.danger { background: var(--danger); }
+
+/* Financial Metrics Highlight */
+.finance-highlight {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stat-box {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.stat-box:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.stat-box-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.stat-box-value {
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.stat-box-value.positive { color: var(--primary); }
+.stat-box-value.negative { color: var(--danger); }
+
+/* Maturity Domains Map */
+.maturity-map {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mat-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.mat-label {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.mat-val {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.mat-stars {
+  display: flex;
+  gap: 4px;
+}
+
+.star {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.1);
+  transition: var(--transition);
+}
+
+.star.active {
+  color: var(--warning);
+  text-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+}
+
+/* Bottlenecks Warning */
+.bottlenecks-panel {
+  background: var(--danger-glow);
+  border: 1px solid var(--danger);
+  color: #fca5a5;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  display: none;
+  align-items: flex-start;
+  gap: 10px;
+  animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 4px var(--danger-glow); }
+  100% { box-shadow: 0 0 16px var(--danger-glow); }
+}
+
+/* Main Content Area */
+.main-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Tab Navigation */
+.tabs-header {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition);
+}
+
+.tab-btn:hover {
+  color: var(--text);
+}
+
+.tab-btn.active {
+  color: var(--primary);
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary);
+}
+
+/* Tab Content Window */
+.tab-content {
+  min-height: 400px;
+}
+
+/* Dashboard Tab: Active Event Card */
+.event-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: var(--shadow-lg);
+}
+
+@keyframes slideIn {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.event-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+}
+
+.event-card.crisis::after { background: var(--danger); }
+.event-card.opportunity::after { background: var(--primary); }
+.event-card.people::after { background: var(--accent); }
+.event-card.financial::after { background: var(--warning); }
+.event-card.ops::after { background: var(--text-subtle); }
+.event-card.market::after { background: var(--text-muted); }
+
+.event-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.event-type-badge {
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.event-card.crisis .event-type-badge { background: var(--danger-glow); color: var(--danger); border: 1px solid var(--danger); }
+.event-card.opportunity .event-type-badge { background: var(--primary-glow); color: var(--primary); border: 1px solid var(--primary); }
+.event-card.people .event-type-badge { background: var(--accent-glow); color: var(--accent); border: 1px solid var(--accent); }
+.event-card.financial .event-type-badge { background: var(--warning-glow); color: var(--warning); border: 1px solid var(--warning); }
+.event-card.ops .event-type-badge { background: rgba(255,255,255,0.05); color: var(--text-muted); border: 1px solid var(--border); }
+.event-card.market .event-type-badge { background: rgba(255,255,255,0.05); color: var(--text-muted); border: 1px solid var(--border); }
+
+.event-title-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.event-icon {
+  font-size: 32px;
+  width: 56px;
+  height: 56px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.event-title {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.event-desc {
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.event-cta {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  font-size: 14px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Decisions Tab: Choices Grid */
+.decisions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.decision-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  text-align: right;
+}
+
+body.rtl .decision-card {
+  text-align: right;
+}
+
+body:not(.rtl) .decision-card {
+  text-align: left;
+}
+
+.decision-card:hover {
+  background: var(--surface-hover);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.decision-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.decision-lbl-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.decision-icon {
+  font-size: 20px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.decision-lbl {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.decision-cost {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.decision-card:hover .decision-cost {
+  background: var(--primary-glow);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.decision-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+.decision-impact {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  font-size: 12px;
+  color: var(--text-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.risk-badge {
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.risk-badge.low { background: var(--primary-glow); color: var(--primary); }
+.risk-badge.med { background: var(--warning-glow); color: var(--warning); }
+.risk-badge.high { background: var(--danger-glow); color: var(--danger); }
+
+/* Decision Modal / Feedback Screen overlay */
+.feedback-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(2, 6, 23, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transition);
+}
+
+.feedback-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.feedback-modal {
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  max-width: 600px;
+  width: 90%;
+  box-shadow: var(--shadow-lg);
+  transform: scale(0.95);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.feedback-overlay.show .feedback-modal {
+  transform: scale(1);
+}
+
+.feedback-icon {
+  font-size: 48px;
+  text-align: center;
+}
+
+.feedback-title {
+  font-size: 26px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.feedback-lesson {
+  background: var(--accent-glow);
+  border-left: 4px solid var(--accent);
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+body.rtl .feedback-lesson {
+  border-left: none;
+  border-right: 4px solid var(--accent);
+}
+
+.feedback-effects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.effect-badge {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.effect-badge.pos {
+  color: var(--primary);
+  border-color: var(--primary-glow);
+  background: var(--primary-glow);
+}
+
+.effect-badge.neg {
+  color: var(--danger);
+  border-color: var(--danger-glow);
+  background: var(--danger-glow);
+}
+
+.effect-name {
+  font-size: 11px;
+  color: var(--text-subtle);
+  margin-top: 4px;
+  display: block;
+}
+
+.btn-modal {
+  background: var(--primary);
+  color: #020617;
+  border: none;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  align-self: center;
+}
+
+.btn-modal:hover {
+  background: var(--primary-hover);
+}
+
+/* Timeline Log Tab */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: 24px;
+}
+
+body.rtl .timeline {
+  padding-left: 0;
+  padding-right: 24px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 8px;
+  width: 2px;
+  background: var(--border);
+}
+
+body.rtl .timeline::before {
+  left: auto;
+  right: 8px;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 24px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -20px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-subtle);
+  border: 2px solid var(--bg-main);
+  box-shadow: 0 0 0 2px var(--border);
+}
+
+body.rtl .timeline-dot {
+  left: auto;
+  right: -20px;
+}
+
+.timeline-item.sys .timeline-dot { background: var(--accent); }
+.timeline-item.sit .timeline-dot { background: var(--text-muted); }
+.timeline-item.evt .timeline-dot { background: var(--danger); }
+.timeline-item.dec .timeline-dot { background: var(--primary); }
+
+.timeline-content {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+
+.timeline-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-subtle);
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.timeline-text {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Screen: Endings (Victory / Defeat)
+   ========================================================================== */
+.screen-end {
+  max-width: 600px;
+  margin: auto;
+  text-align: center;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  animation: slideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.end-icon {
+  font-size: 64px;
+  width: 100px;
+  height: 100px;
+  margin: auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen-end.win .end-icon {
+  background: var(--primary-glow);
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  box-shadow: 0 0 24px var(--primary-glow);
+}
+
+.screen-end.over .end-icon {
+  background: var(--danger-glow);
+  border: 2px solid var(--danger);
+  color: var(--danger);
+  box-shadow: 0 0 24px var(--danger-glow);
+}
+
+.end-title {
+  font-size: 38px;
+  font-weight: 900;
+}
+
+.end-desc {
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.end-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.end-stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+
+.end-quote {
+  background: rgba(255,255,255,0.02);
+  border-right: 4px solid var(--primary);
+  padding: 20px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  line-height: 1.6;
+  font-style: italic;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+body.rtl .end-quote {
+  border-right: 4px solid var(--primary);
+  border-left: none;
+}
+
+body:not(.rtl) .end-quote {
+  border-left: 4px solid var(--primary);
+  border-right: none;
+  text-align: left;
+}
+
+.reflect-box {
+  background: rgba(255,255,255,0.01);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+  text-align: right;
+}
+
+body.rtl .reflect-box {
+  text-align: right;
+}
+
+body:not(.rtl) .reflect-box {
+  text-align: left;
+}
+
+.reflect-title {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.reflect-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Visual Workspace Room Engine (2.5D Cozy Simulator Theme)
+   ========================================================================== */
+.workspace-viewport {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.4), var(--shadow-md);
+  margin-bottom: 8px;
+}
+
+.workspace-room {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Walls & Floors styled as isometric grid vectors */
+.room-walls {
+  position: absolute;
+  width: 100%;
+  height: 50%;
+  top: 0;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.01) 0px, rgba(255, 255, 255, 0.01) 40px, transparent 40px, transparent 80px),
+              linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.9) 100%);
+  border-bottom: 4px solid #334155;
+  z-index: 1;
+}
+
+.room-floor {
+  position: absolute;
+  width: 100%;
+  height: 50%;
+  bottom: 0;
+  z-index: 2;
+  transition: var(--transition);
+}
+
+/* Dynamic Industry Room Styling styling floors using rich CSS patterns */
+/* BTP Floor: Blueprint graph layout / concrete grey grid */
+#workspace-room.room-btp .room-floor {
+  background-color: #475569;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 0),
+                    radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Import Floor: Industrial wood planks or concrete slabs */
+#workspace-room.room-import .room-floor {
+  background-color: #78350f;
+  background-image: linear-gradient(90deg, transparent 50%, rgba(255,255,255,0.03) 50%),
+                    linear-gradient(rgba(0,0,0,0.1) 50%, transparent 50%);
+  background-size: 40px 100%, 100% 20px;
+}
+
+/* Resto Floor: Classic retro checkered tiles (black & white / red & white) */
+#workspace-room.room-resto .room-floor {
+  background-color: #f1f5f9;
+  background-image: linear-gradient(45deg, #e2e8f0 25%, transparent 25%, transparent 75%, #e2e8f0 75%, #e2e8f0),
+                    linear-gradient(45deg, #e2e8f0 25%, #cbd5e1 25%, #cbd5e1 75%, #e2e8f0 75%, #e2e8f0);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+
+/* Tech Floor: Wooden flooring / cozy dark blue-grey carpet */
+#workspace-room.room-tech .room-floor {
+  background-color: #1e1b4b;
+  background-image: radial-gradient(#312e81 20%, transparent 20%),
+                    radial-gradient(#312e81 20%, transparent 20%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+/* Core Industry Decors */
+.room-decor {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Base room Asset properties */
+.room-asset {
+  position: absolute;
+  z-index: 5;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.room-asset.interactive {
+  cursor: pointer;
+}
+
+.room-asset.interactive:hover {
+  transform: translateY(-5px) scale(1.05);
+  filter: drop-shadow(0 8px 16px var(--primary-glow));
+}
+
+.room-asset.interactive:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Custom asset styling and coordinates inside the 2.5D viewport */
+/* Coordinates are percentages: left & top to handle responsiveness perfectly! */
+
+/* Main Desk (Owner Desk) - bottom-center-left */
+#asset-desk {
+  left: 30%;
+  bottom: 12%;
+  width: 100px;
+  height: 90px;
+}
+
+/* Filing Cabinet - back-left wall */
+#asset-cabinet {
+  left: 8%;
+  bottom: 45%;
+  width: 50px;
+  height: 80px;
+}
+
+/* Safe box - back-right wall */
+#asset-safe {
+  right: 10%;
+  bottom: 45%;
+  width: 60px;
+  height: 70px;
+}
+
+/* Coffee Station - center-right wall */
+#asset-coffee {
+  right: 25%;
+  bottom: 30%;
+  width: 65px;
+  height: 75px;
+}
+
+/* ERP Server Rack - center-left wall (moves in with transition) */
+#asset-server {
+  left: 20%;
+  bottom: 45%;
+  width: 60px;
+  height: 95px;
+  opacity: 0;
+  transform: scale(0);
+  pointer-events: none;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#asset-server.show {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* Asset Sprites drawn beautifully via pure styled CSS + Vector SVGs! */
+.asset-sprite {
+  width: 100%;
+  height: 100%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+}
+
+/* High-fidelity Vector SVGs embedded in CSS as URL encoding so it runs standalone! */
+/* Desk Sprites depending on Maturity: */
+/* Level 1 (Improvisation): Messy wooden table */
+#workspace-room.mat-pers-1 #sprite-desk {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'><rect x='10' y='30' width='80' height='10' fill='%2378350F' rx='2'/><rect x='15' y='40' width='8' height='35' fill='%235B21B6'/><rect x='77' y='40' width='8' height='35' fill='%235B21B6'/><rect x='25' y='40' width='50' height='20' fill='%23451A03'/><circle cx='40' cy='48' r='2' fill='%23F59E0B'/><path d='M15 28 h35 v3 h-35 z' fill='%23FFFFFF'/><path d='M55 24 h25 v3 h-25 z' fill='%23EF4444'/><circle cx='30' cy='25' r='4' fill='%236B7280'/></svg>");
+}
+/* Level 2-3 (Documented): Standard desk with laptop and some folders */
+#workspace-room.mat-pers-2 #sprite-desk, #workspace-room.mat-pers-3 #sprite-desk {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'><rect x='5' y='30' width='90' height='10' fill='%23B45309' rx='3'/><rect x='10' y='40' width='10' height='35' fill='%231E293B'/><rect x='80' y='40' width='10' height='35' fill='%231E293B'/><rect x='40' y='22' width='22' height='8' fill='%2394A3B8' rx='1'/><path d='M42 22 l-4 -8 h30 l-4 8 z' fill='%23475569'/><rect x='15' y='18' width='12' height='12' fill='%233B82F6' rx='1'/><rect x='72' y='22' width='15' height='8' fill='%2310B981' rx='1'/></svg>");
+}
+/* Level 4-5 (Optimized): High-end modern glass/wood desk, glowing monitor, coffee mug */
+#workspace-room.mat-pers-4 #sprite-desk, #workspace-room.mat-pers-5 #sprite-desk {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'><rect x='2' y='28' width='96' height='10' fill='%231E293B' rx='4'/><rect x='8' y='38' width='8' height='37' fill='%2310B981'/><rect x='84' y='38' width='8' height='37' fill='%2310B981'/><rect x='30' y='15' width='28' height='13' fill='%230F172A' rx='2' stroke='%2310B981' stroke-width='1'/><path d='M32 15 l-6 -10 h40 l-6 10 z' fill='%23334155'/><rect x='70' y='16' width='12' height='12' fill='%23EF4444' rx='1'/><rect x='14' y='20' width='8' height='8' fill='%23E2E8F0' rx='4'/></svg>");
+}
+
+/* Filing Cabinet Sprite (Upgrades with maturity) */
+/* Level 1 (Strew papers / nothing) */
+#workspace-room.mat-team-1 #sprite-cabinet {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 80'><path d='M10 50 l10 5 l20 -5 l-10 -5 z' fill='%2394A3B8'/><path d='M5 60 l12 3 l20 -3 l-12 -3 z' fill='%23F59E0B'/><path d='M15 70 l15 2 l12 -2 l-15 -2 z' fill='%23EF4444'/></svg>");
+}
+/* Level 2-3: Standard cabinet */
+#workspace-room.mat-team-2 #sprite-cabinet, #workspace-room.mat-team-3 #sprite-cabinet {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 80'><rect x='5' y='5' width='40' height='72' fill='%23475569' rx='2'/><rect x='9' y='10' width='32' height='12' fill='%23334155'/><circle cx='25' cy='16' r='2' fill='%2394A3B8'/><rect x='9' y='26' width='32' height='12' fill='%23334155'/><circle cx='25' cy='32' r='2' fill='%2394A3B8'/><rect x='9' y='42' width='32' height='12' fill='%23334155'/><circle cx='25' cy='48' r='2' fill='%2394A3B8'/><rect x='9' y='58' width='32' height='12' fill='%23334155'/><circle cx='25' cy='64' r='2' fill='%2394A3B8'/></svg>");
+}
+/* Level 4-5: Premium system archive / computerized server */
+#workspace-room.mat-team-4 #sprite-cabinet, #workspace-room.mat-team-5 #sprite-cabinet {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 80'><rect x='2' y='2' width='46' height='76' fill='%231E293B' rx='4' stroke='%233B82F6' stroke-width='1.5'/><rect x='7' y='8' width='36' height='14' fill='%230F172A'/><rect x='11' y='12' width='28' height='6' fill='%2310B981' rx='1'/><rect x='7' y='26' width='36' height='14' fill='%230F172A'/><circle cx='15' cy='33' r='2' fill='%233B82F6'/><circle cx='25' cy='33' r='2' fill='%23F59E0B'/><circle cx='35' cy='33' r='2' fill='%23EF4444'/><rect x='7' y='44' width='36' height='14' fill='%230F172A'/><line x1='12' y1='51' x2='38' y2='51' stroke='%233B82F6' stroke-width='2'/><rect x='7' y='62' width='36' height='10' fill='%23334155'/></svg>");
+}
+
+/* Safe Sprites */
+#sprite-safe {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 70'><rect x='5' y='5' width='50' height='60' fill='%23334155' rx='3' stroke='%2364748B' stroke-width='1'/><rect x='10' y='12' width='40' height='46' fill='%231E293B'/><circle cx='30' cy='35' r='14' fill='%23475569' stroke='%23F59E0B' stroke-width='2'/><line x1='30' y1='21' x2='30' y2='49' stroke='%23F59E0B' stroke-width='2'/><line x1='16' y1='35' x2='44' y2='35' stroke='%23F59E0B' stroke-width='2'/><circle cx='30' cy='35' r='4' fill='%23F59E0B'/></svg>");
+}
+
+/* Coffee Machine & Sofa Sprite */
+#sprite-coffee {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 65 75'><rect x='2' y='32' width='61' height='40' fill='%234A3B32' rx='2'/><rect x='8' y='10' width='22' height='22' fill='%231F2937' rx='2'/><circle cx='19' cy='25' r='3' fill='%23EF4444'/><rect x='40' y='2' width='20' height='30' fill='%231E293B' rx='1'/><rect x='44' y='10' width='12' height='12' fill='%230F172A'/><path d='M47 22 h6 v3 h-6 z' fill='%23FFFFFF'/><circle cx='50' cy='27' r='2' fill='%23F59E0B'/></svg>");
+}
+
+/* Steaming Coffee Particles */
+.steam-container {
+  position: absolute;
+  top: -15px;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.steam-particle {
+  width: 2px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 100px;
+  animation: steamRise 2s infinite ease-in-out;
+}
+
+@keyframes steamRise {
+  0% { transform: translateY(10px) scaleX(1); opacity: 0; }
+  50% { transform: translateY(0px) scaleX(1.5); opacity: 0.5; filter: blur(1px); }
+  100% { transform: translateY(-15px) scaleX(0.5); opacity: 0; }
+}
+
+/* ERP Server Rack Cabinet */
+#sprite-server {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 95'><rect x='2' y='2' width='56' height='91' fill='%23090D16' rx='3' stroke='%2310B981' stroke-width='1.5'/><rect x='6' y='8' width='48' height='12' fill='%231E293B'/><circle cx='12' cy='14' r='2' fill='%2310B981' class='blink-led'/><circle cx='20' cy='14' r='2' fill='%2310B981' class='blink-led' style='animation-delay: 0.3s;'/><circle cx='48' cy='14' r='2' fill='%233B82F6'/><rect x='6' y='25' width='48' height='12' fill='%231E293B'/><circle cx='12' cy='31' r='2' fill='%2310B981' class='blink-led' style='animation-delay: 0.6s;'/><circle cx='20' cy='31' r='2' fill='%23EF4444' class='blink-led' style='animation-delay: 0.1s;'/><circle cx='48' cy='31' r='2' fill='%233B82F6'/><rect x='6' y='42' width='48' height='12' fill='%231E293B'/><circle cx='12' cy='48' r='2' fill='%2310B981' class='blink-led' style='animation-delay: 0.2s;'/><circle cx='20' cy='48' r='2' fill='%2310B981' class='blink-led' style='animation-delay: 0.8s;'/><circle cx='48' cy='48' r='2' fill='%233B82F6'/><rect x='6' y='59' width='48' height='12' fill='%231E293B'/><circle cx='12' cy='65' r='2' fill='%2310B981' class='blink-led'/><circle cx='20' cy='65' r='2' fill='%233B82F6'/><circle cx='48' cy='65' r='2' fill='%233B82F6'/><rect x='6' y='76' width='48' height='12' fill='%231E293B'/></svg>");
+}
+
+/* Flashing LED lights on Server Rack */
+.blink-led {
+  animation: ledFlash 0.8s infinite alternate;
+}
+
+@keyframes ledFlash {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+/* Character Sprites (Owner and Workers) */
+.character-sprite {
+  position: absolute;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  animation: avatarIdle 3s infinite ease-in-out;
+  z-index: 6;
+}
+
+/* The Owner Avatar - sits directly on top/behind of the desk */
+.character-sprite.owner {
+  bottom: 30%;
+  left: 25px;
+  width: 50px;
+  height: 60px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 60'><rect x='15' y='32' width='20' height='25' fill='%231E3A8A' rx='4'/><circle cx='25' cy='20' r='10' fill='%23FDBA74'/><rect x='18' y='8' width='14' height='6' fill='%23451A03' rx='2'/><circle cx='21' cy='18' r='1.5' fill='%23000000'/><circle cx='29' cy='18' r='1.5' fill='%23000000'/><path d='M20 25 q5 3 10 0' stroke='%23000000' stroke-width='1.5' fill='none'/><rect x='10' y='35' width='6' height='15' fill='%23FDBA74' rx='2'/><rect x='34' y='35' width='6' height='15' fill='%23FDBA74' rx='2'/></svg>");
+}
+
+/* Worker Placements Layer */
+.workers-layer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Individual workers placed dynamically */
+.worker-avatar {
+  position: absolute;
+  width: 45px;
+  height: 55px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  animation: avatarIdle 3s infinite ease-in-out;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 4;
+}
+
+/* Varied Worker looks depending on industry (BTP constructor, Resto cook, tech developer) */
+.worker-btp {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 60'><rect x='15' y='32' width='20' height='25' fill='%23D97706' rx='3'/><circle cx='25' cy='20' r='9' fill='%23F3A270'/><path d='M16 13 a10 10 0 0 1 18 0 z' fill='%23FBBF24'/><rect x='23' y='6' width='4' height='6' fill='%23FBBF24'/><circle cx='21' cy='19' r='1' fill='%23000000'/><circle cx='29' cy='19' r='1' fill='%23000000'/><path d='M22 24 h6' stroke='%23000000' stroke-width='1' fill='none'/></svg>");
+}
+
+.worker-import {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 60'><rect x='15' y='32' width='20' height='25' fill='%234B5563' rx='3'/><circle cx='25' cy='20' r='9' fill='%23E0A983'/><rect x='16' y='11' width='18' height='5' fill='%231F2937' rx='1'/><circle cx='21' cy='19' r='1' fill='%23000000'/><circle cx='29' cy='19' r='1' fill='%23000000'/><path d='M21 24 q4 2 8 0' stroke='%23000000' stroke-width='1' fill='none'/></svg>");
+}
+
+.worker-resto {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 60'><rect x='15' y='32' width='20' height='25' fill='%23DC2626' rx='3'/><circle cx='25' cy='22' r='9' fill='%23FDBA74'/><rect x='18' y='6' width='14' height='10' fill='%23FFFFFF' rx='1'/><circle cx='21' cy='21' r='1' fill='%23000000'/><circle cx='29' cy='21' r='1' fill='%23000000'/><path d='M21 26 q4 2 8 0' stroke='%23000000' stroke-width='1' fill='none'/></svg>");
+}
+
+.worker-tech {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 60'><rect x='15' y='32' width='20' height='25' fill='%23059669' rx='3'/><circle cx='25' cy='20' r='9' fill='%23F5C098'/><circle cx='20' cy='20' r='3' stroke='%23000000' stroke-width='1.2' fill='none'/><circle cx='30' cy='20' r='3' stroke='%23000000' stroke-width='1.2' fill='none'/><line x1='23' y1='20' x2='27' y2='20' stroke='%23000000' stroke-width='1'/><path d='M22 25 q3 2 6 0' stroke='%23000000' stroke-width='1' fill='none'/></svg>");
+}
+
+@keyframes avatarIdle {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+
+/* Worker Warning / Stressed Emotes overlay bubble */
+.worker-bubble {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fca5a5;
+  border: 1.5px solid var(--danger);
+  color: #7f1d1d;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+  animation: emoteFloat 1.2s infinite alternate;
+  white-space: nowrap;
+}
+
+@keyframes emoteFloat {
+  0% { transform: translate(-50%, 0); }
+  100% { transform: translate(-50%, -4px); }
+}
+
+/* Interactive Speech Bubble box */
+.room-speech-bubble {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+
+.speech-tail {
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid var(--surface-solid);
+  order: 2;
+}
+
+.speech-body {
+  background: var(--surface-solid);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  animation: bubblePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  order: 1;
+}
+
+/* Custom indicator glows for hotspots */
+#workspace-room.owner-alert #sprite-owner {
+  filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.8));
+}
+
+@keyframes bubblePop {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .sim-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .industry-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .decisions-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .sidebar {
+    grid-template-columns: 1fr;
+  }
+  
+  .topbar {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+    text-align: center;
+  }
+  
+  .logo-container {
+    justify-content: center;
+  }
+  
+  .controls-group {
+    justify-content: center;
+  }
+  
+  .intro-title {
+    font-size: 32px;
+  }
+  
+  body.rtl .intro-title {
+    font-size: 36px;
+  }
+}
+
+/* Accessibility: Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+<body class="rtl">
+
+  <!-- Floating Background Bubbles for Atmosphere -->
+  <div class="bg-bubbles" id="bg-bubbles">
+    <div class="bubble" style="left: 10%; width: 80px; height: 80px; animation-delay: 0s; animation-duration: 12s;"></div>
+    <div class="bubble" style="left: 20%; width: 40px; height: 40px; animation-delay: 2s; animation-duration: 8s;"></div>
+    <div class="bubble" style="left: 55%; width: 110px; height: 110px; animation-delay: 1s; animation-duration: 15s;"></div>
+    <div class="bubble" style="left: 70%; width: 60px; height: 60px; animation-delay: 4s; animation-duration: 10s;"></div>
+    <div class="bubble" style="left: 85%; width: 90px; height: 90px; animation-delay: 0s; animation-duration: 14s;"></div>
+  </div>
+
+  <div class="container">
+    <!-- Header / Top Navigation -->
+    <header class="topbar">
+      <div class="logo-container">
+        <div class="logo-icon">🏢</div>
+        <span class="logo-text" id="header-logo-text">من الحداد للصناعي</span>
+      </div>
+      <div class="controls-group">
+        <!-- Language Switcher Toggle -->
+        <button id="btn-lang" class="btn-toggle" aria-label="Switch Language">
+          🌐 AR / FR
+        </button>
+        <!-- Sound Effect Toggle -->
+        <button id="btn-sound" class="btn-toggle active" aria-label="Toggle Sound Effects">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main id="main-content" style="flex-grow: 1; display: flex; flex-direction: column;">
+      
+      <!-- SCREEN 1: INTRO -->
+      <section id="screen-intro" class="screen-intro">
+        <div class="intro-badge" id="intro-badge">WEBSCALE المحاكاة الرسمية</div>
+        <h1 class="intro-title" id="intro-title">من الحداد للصناعي</h1>
+        <p class="intro-subtitle" id="intro-subtitle">مبني على تجارب سي عبد المالك شتى — 25 سنة في مرافقة المؤسسات الجزائرية</p>
+        <p class="intro-desc" id="intro-desc">قرر، نظّم، وحوّل مؤسستك من عشوائية الحداد لانضباط المصنع</p>
+        <button id="btn-start" class="btn-primary">
+          <span id="txt-start-btn">ابدأ المحاكاة ←</span>
+        </button>
+        <div class="powered-by" id="intro-powered">
+          بدعم <span>WEBSCALE</span> — منصة مرافقة المؤسسات الجزائرية
+        </div>
+      </section>
+
+      <!-- SCREEN 2: SETUP (Industry Selection) -->
+      <section id="screen-setup" class="screen-setup" style="display: none;">
+        <div class="section-header">
+          <div class="intro-badge" id="setup-step-badge">الخطوة الأولى</div>
+          <h2 id="setup-title">أي شركة ستسيّر؟</h2>
+          <p class="section-subtitle" id="setup-sub">كل قطاع له تحدياته الخاصة في السياق الجزائري وأحداثه وقراراته.</p>
+        </div>
+        
+        <div class="industry-grid" id="industry-grid">
+          <!-- Will be generated dynamically in app.js -->
+        </div>
+
+        <button id="btn-setup-back" class="btn-toggle" style="align-self: center;">
+          → رجوع
+        </button>
+      </section>
+
+      <!-- SCREEN 3: SIMULATION PANEL -->
+      <section id="screen-sim" class="sim-layout" style="display: none;">
+        
+        <!-- Sidebar containing metrics and KPIs -->
+        <aside class="sidebar">
+          
+          <!-- Monthly Progress Panel -->
+          <div class="panel">
+            <h3 class="panel-title">
+              <span id="lbl-month-panel">الشهر</span>
+              <span class="month-badge" id="month-badge-val">1 / 16</span>
+            </h3>
+            
+            <!-- Cash Box -->
+            <div class="finance-highlight">
+              <div class="stat-box">
+                <div class="stat-box-label" id="lbl-cash">الخزينة</div>
+                <div class="stat-box-value positive" id="val-cash">8,500,000 د.ج</div>
+              </div>
+            </div>
+            
+            <!-- KPI list (Revenue, Costs, CSAT, Eff) -->
+            <div class="kpi-list">
+              <div class="kpi-item">
+                <div class="kpi-header">
+                  <span class="kpi-label">📈 <span id="lbl-kpi-rev">رقم الأعمال/شهر</span></span>
+                  <span class="kpi-value" id="val-rev">3.2م د.ج</span>
+                </div>
+                <div class="kpi-progress">
+                  <div class="kpi-fill accent" id="fill-rev" style="width: 50%;"></div>
+                </div>
+              </div>
+              
+              <div class="kpi-item">
+                <div class="kpi-header">
+                  <span class="kpi-label">📉 <span id="lbl-kpi-costs">التكاليف/شهر</span></span>
+                  <span class="kpi-value" id="val-costs">2.9م د.ج</span>
+                </div>
+                <div class="kpi-progress">
+                  <div class="kpi-fill danger" id="fill-costs" style="width: 45%;"></div>
+                </div>
+              </div>
+
+              <div class="kpi-item">
+                <div class="kpi-header">
+                  <span class="kpi-label">⚙️ <span id="lbl-kpi-eff">النجاعة التشغيلية</span></span>
+                  <span class="kpi-value" id="val-eff">52%</span>
+                </div>
+                <div class="kpi-progress">
+                  <div class="kpi-fill" id="fill-eff" style="width: 52%;"></div>
+                </div>
+              </div>
+
+              <div class="kpi-item">
+                <div class="kpi-header">
+                  <span class="kpi-label">🤝 <span id="lbl-kpi-csat">رضا الزبائن</span></span>
+                  <span class="kpi-value" id="val-csat">68%</span>
+                </div>
+                <div class="kpi-progress">
+                  <div class="kpi-fill warning" id="fill-csat" style="width: 68%;"></div>
+                </div>
+              </div>
+
+              <div class="kpi-item">
+                <div class="kpi-header">
+                  <span class="kpi-label">👥 <span id="lbl-kpi-team">الفريق</span></span>
+                  <span class="kpi-value" id="val-team">18 شخص</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Maturity Panel -->
+          <div class="panel">
+            <h3 class="panel-title" id="lbl-maturity-title">مستوى النضج الإداري</h3>
+            
+            <div class="maturity-map">
+              <div class="mat-item">
+                <div class="mat-header">
+                  <span class="mat-label" id="lbl-mat-pers">تسيير شخصي</span>
+                  <span class="mat-val" id="val-mat-pers">مستوى 1</span>
+                </div>
+                <div class="mat-stars" id="stars-mat-pers">
+                  <!-- Generated stars -->
+                </div>
+              </div>
+
+              <div class="mat-item">
+                <div class="mat-header">
+                  <span class="mat-label" id="lbl-mat-team">تسيير الفريق</span>
+                  <span class="mat-val" id="val-mat-team">مستوى 1</span>
+                </div>
+                <div class="mat-stars" id="stars-mat-team">
+                  <!-- Generated stars -->
+                </div>
+              </div>
+
+              <div class="mat-item">
+                <div class="mat-header">
+                  <span class="mat-label" id="lbl-mat-strat">الاستراتيجية</span>
+                  <span class="mat-val" id="val-mat-strat">مستوى 1</span>
+                </div>
+                <div class="mat-stars" id="stars-mat-strat">
+                  <!-- Generated stars -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Warnings / Bottlenecks Alert Panel -->
+          <div class="bottlenecks-panel" id="bottlenecks-panel">
+            <span>⚠</span>
+            <div id="bottlenecks-content">الاختناقات الحالية</div>
+          </div>
+
+        </aside>
+
+        <!-- Main interactive content panel -->
+        <section class="main-panel">
+          
+          <!-- The Living Visual Workspace Viewport -->
+          <div class="workspace-viewport">
+            <div class="workspace-room" id="workspace-room">
+              <!-- Walls and Flooring -->
+              <div class="room-walls" id="room-walls"></div>
+              <div class="room-floor" id="room-floor"></div>
+              
+              <!-- Core Industry Decor -->
+              <div class="room-decor" id="room-decor"></div>
+              
+              <!-- Interactive Hotspots & Assets -->
+              <!-- Main Desk (Owner Desk) -->
+              <div class="room-asset interactive" id="asset-desk">
+                <div class="asset-sprite" id="sprite-desk"></div>
+                <div class="character-sprite owner" id="sprite-owner"></div>
+              </div>
+              
+              <!-- Filing Cabinet -->
+              <div class="room-asset interactive" id="asset-cabinet">
+                <div class="asset-sprite" id="sprite-cabinet"></div>
+              </div>
+              
+              <!-- Safe/Cash Register -->
+              <div class="room-asset interactive" id="asset-safe">
+                <div class="asset-sprite" id="sprite-safe"></div>
+              </div>
+
+              <!-- Coffee Machine / Lounge -->
+              <div class="room-asset interactive" id="asset-coffee">
+                <div class="asset-sprite" id="sprite-coffee"></div>
+                <div class="steam-container" id="coffee-steam">
+                  <div class="steam-particle"></div>
+                  <div class="steam-particle" style="animation-delay: 0.8s;"></div>
+                  <div class="steam-particle" style="animation-delay: 1.5s;"></div>
+                </div>
+              </div>
+
+              <!-- ERP Server Rack (Initially hidden) -->
+              <div class="room-asset" id="asset-server">
+                <div class="asset-sprite" id="sprite-server"></div>
+              </div>
+
+              <!-- Dynamic Employee Workers Layer -->
+              <div class="workers-layer" id="workers-layer"></div>
+            </div>
+            
+            <!-- Interactivity Floating Speech Bubble -->
+            <div class="room-speech-bubble" id="room-speech-bubble">
+              <div class="speech-tail"></div>
+              <div class="speech-body" id="speech-bubble-text">💡 انقر على العناصر لتسيير شركتك!</div>
+            </div>
+          </div>
+          
+          <!-- Tabbed Header -->
+          <nav class="tabs-header">
+            <button id="tab-dash-btn" class="tab-btn active">لوحة القيادة</button>
+            <button id="tab-dec-btn" class="tab-btn">القرارات</button>
+            <button id="tab-log-btn" class="tab-btn">السجل</button>
+          </nav>
+
+          <!-- Dynamic tab content container -->
+          <div class="tab-content">
+            
+            <!-- Dashboard Tab View -->
+            <div id="tab-dash-view" class="tab-pane">
+              <div class="event-card" id="event-card">
+                <!-- Will be loaded dynamically -->
+              </div>
+            </div>
+
+            <!-- Decisions Tab View -->
+            <div id="tab-dec-view" class="tab-pane" style="display: none;">
+              <h3 class="section-subtitle" id="decisions-sub-label" style="margin-bottom: 20px;">
+                اختر القرار الأنسب — كل قرار له عواقب قصيرة وبعيدة المدى
+              </h3>
+              <div class="decisions-grid" id="decisions-grid">
+                <!-- Generated dynamically in app.js -->
+              </div>
+            </div>
+
+            <!-- History Log Tab View -->
+            <div id="tab-log-view" class="tab-pane" style="display: none;">
+              <h3 class="panel-title" id="log-panel-title" style="margin-bottom: 20px;">سجل الأحداث والقرارات</h3>
+              <div class="timeline" id="timeline-log">
+                <!-- Generated dynamically in app.js -->
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+      </section>
+
+      <!-- SCREEN 4: END SCENE (Win/Lose View) -->
+      <section id="screen-end" class="screen-end" style="display: none;">
+        <div class="end-icon" id="end-icon">🏆</div>
+        <h2 class="end-title" id="end-title">المؤسسة وصلت للاستقرار!</h2>
+        <p class="end-desc" id="end-desc">تهانينا! لقد نجحت في الانتقال بمؤسستك من عشوائية الحداد إلى نضج التشغيل.</p>
+        
+        <div class="end-stats">
+          <div class="end-stat-card">
+            <div class="stat-box-label" id="lbl-end-cash">الخزينة النهائية</div>
+            <div class="stat-box-value positive" id="val-end-cash">14,200,000 د.ج</div>
+          </div>
+          <div class="end-stat-card">
+            <div class="stat-box-label" id="lbl-end-avgmat">متوسط النضج</div>
+            <div class="stat-box-value" id="val-end-avgmat">مستوى 4.2</div>
+          </div>
+        </div>
+
+        <blockquote class="end-quote" id="end-quote">
+          "من الحداد للصناعي — التحول الحقيقي ليس في رقم الأعمال، هو في الأنظمة التي تجعل الشركة تمشي بدونك." — سي عبد المالك شتى
+        </blockquote>
+
+        <div class="reflect-box" id="reflect-box">
+          <h4 class="reflect-title" id="reflect-title">تأمل في ما حدث</h4>
+          <ul class="reflect-list" id="reflect-list">
+            <li>→ هل عالجت الاختناق الأخطر في كل جولة؟</li>
+            <li>→ هل القرارات عالجت الأنظمة أم الأعراض فقط؟</li>
+            <li>→ هل وثّقت ونظّمت قبل أن تتوسع؟</li>
+            <li>→ هل أعطيت الفريق صلاحيات حقيقية (تفويض حقيقي)؟</li>
+          </ul>
+        </div>
+
+        <button id="btn-retry" class="btn-primary" style="align-self: center;">
+          <span id="txt-retry-btn">حاول مجدداً ←</span>
+        </button>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Event/Decision Overlay Modal (Popup feedback message) -->
+  <div class="feedback-overlay" id="feedback-overlay">
+    <div class="feedback-modal">
+      <div class="feedback-icon" id="feedback-modal-icon">🌟</div>
+      <h3 class="feedback-title" id="feedback-modal-title">عنوان القرار</h3>
+      <p class="feedback-lesson" id="feedback-modal-lesson">الدرس المستخلص</p>
+      
+      <div class="feedback-effects" id="feedback-modal-effects">
+        <!-- Generated effects -->
+      </div>
+      
+      <button class="btn-modal" id="btn-feedback-close">متابعة</button>
+    </div>
+  </div>
+
+  <!-- Script Modules -->
+  <script>
+
+// ==========================================================================
+// static data.js contents merged directly to allow local execution
+// ==========================================================================
+const LANGUAGES = {
+  ar: {
+    title: "من الحداد للصناعي",
+    subtitle: "مبني على تجارب سي عبد المالك شتى — 25 سنة في مرافقة المؤسسات الجزائرية",
+    introDesc: "قرر، نظّم، وحوّل مؤسستك من عشوائية الحداد لانضباط المصنع",
+    startBtn: "ابدأ المحاكاة ←",
+    backBtn: "→ رجوع",
+    setupTitle: "أي شركة ستسيّر؟",
+    setupSub: "كل قطاع له تحدياته الخاصة في السياق الجزائري وأحداثه وقراراته.",
+    setupStep: "الخطوة الأولى",
+    powered: "بدعم <span>WEBSCALE</span> — منصة مرافقة المؤسسات الجزائرية",
+    month: "الشهر",
+    cash: "الخزينة",
+    revenue: "رقم الأعمال/شهر",
+    costs: "التكاليف/شهر",
+    profit: "الربح الشهري",
+    efficiency: "النجاعة",
+    csat: "رضا الزبائن",
+    team: "الفريق",
+    maturity: "مستوى النضج الإداري",
+    personalMgmt: "تسيير شخصي",
+    teamMgmt: "تسيير الفريق",
+    stratMgmt: "الاستراتيجية",
+    bottlenecks: "⚠ اختناقات",
+    tabDash: "لوحة القيادة",
+    tabDec: "القرارات",
+    tabLog: "السجل",
+    waitEvent: "يتم تحميل الحدث القادم...",
+    noEventTitle: "انتظر الحدث القادم",
+    noEventDesc: "انتظر الحدث القادم قبل اتخاذ قرار",
+    decisionRegistered: "قرارك سُجِّل. الشهر التالي يتحمل قريباً...",
+    respondTo: "رداً على:",
+    decSubtitle: "اختر القرار الأنسب — كل قرار له عواقب قصيرة وبعيدة المدى",
+    longTerm: "المدى البعيد:",
+    maturityImpact: "📈 يحسّن نضج {dom} بـ +{val} درجة",
+    overTitle: "المؤسسة توقفت عن النشاط",
+    overDesc: "الخزينة جفّت قبل أن تُحكم السيطرة على التشغيل. الأزمات تراكمت والحلول كانت ارتجالية بدون أنظمة تحمي الشركة.",
+    reflectTitle: "تأمل في ما حدث",
+    reflectItems: [
+      "→ هل عالجت الاختناق الأخطر في كل جولة؟",
+      "→ هل القرارات عالجت الأنظمة أم الأعراض فقط؟",
+      "→ هل وثّقت ونظّمت قبل أن تتوسع؟",
+      "→ هل أعطيت الفريق صلاحيات حقيقية (تفويض حقيقي)؟"
+    ],
+    quote: '"الحلول الارتجالية تصلح الأعراض، لا الأسباب. الشركة تحتاج أنظمة لا بطولات." — سي عبد المالك شتى',
+    retryBtn: "حاول مجدداً ←",
+    winTitle: "المؤسسة وصلت للاستقرار!",
+    finalCash: "الخزينة النهائية",
+    decisionsCount: "قرار اتُّخذ",
+    employeesCount: "موظف في الفريق",
+    winQuote: '"من الحداد للصناعي — التحول الحقيقي ليس في رقم الأعمال، هو في الأنظمة التي تجعل الشركة تمشي بدونك." — سي عبد المالك شتى',
+    playAgainBtn: "العب مجدداً ←",
+    avgMaturity: "متوسط النضج",
+    currency: "د.ج",
+    million: "م",
+    thousand: "ألف",
+    urgency: "الأولوية",
+    logTitle: "سجل الأحداث والقرارات",
+    monthShort: "ش",
+    eventLabel: "حدث",
+    decisionLabel: "قرار",
+    feedbackLabel: "تحليل",
+    systemLabel: "نظام",
+    sitLabel: "وضعية",
+    ctaDec: "→ انتقل لتبويب <strong>القرارات</strong> للرد على هذا الحدث",
+    analysisTitle: "تحليل الشهر",
+    loadingNextMonth: "⏳ الشهر التالي يتحمل قريباً...",
+    matLabels: ["", "ارتجالي", "متكرر", "موثق", "محسوب", "محسّن"]
+  },
+  fr: {
+    title: "De l'Artisan à l'Industriel",
+    subtitle: "Inspiré par Si Abdelmalek Chta — 25 ans d'accompagnement des PME algériennes",
+    introDesc: "Décidez, organisez et transformez votre entreprise du chaos de l'artisan à la discipline de l'industrie",
+    startBtn: "Démarrer la Simulation ←",
+    backBtn: "← Retour",
+    setupTitle: "Quelle entreprise allez-vous gérer ?",
+    setupSub: "Chaque secteur a ses propres défis dans le contexte algérien, avec ses événements et ses décisions.",
+    setupStep: "Étape 1",
+    powered: "Propulsé par <span>WEBSCALE</span> — Plateforme d'accompagnement des PME algériennes",
+    month: "Mois",
+    cash: "Trésorerie",
+    revenue: "Chiffre d'Affaires/Mois",
+    costs: "Charges/Mois",
+    profit: "Bénéfice Mensuel",
+    efficiency: "Efficacité",
+    csat: "Satisfaction Client",
+    team: "Équipe",
+    maturity: "Niveau de Maturité Managériale",
+    personalMgmt: "Gestion Personnelle",
+    teamMgmt: "Gestion de l'Équipe",
+    stratMgmt: "Stratégie",
+    bottlenecks: "⚠ Goulots d'étranglement",
+    tabDash: "Tableau de Bord",
+    tabDec: "Décisions",
+    tabLog: "Historique",
+    waitEvent: "Chargement de l'événement suivant...",
+    noEventTitle: "Attendez l'événement suivant",
+    noEventDesc: "Attendez le prochain événement avant de prendre une décision",
+    decisionRegistered: "Votre décision a été enregistrée. Le mois suivant commence bientôt...",
+    respondTo: "En réponse à :",
+    decSubtitle: "Choisissez la décision la plus appropriée — chaque choix a des impacts à court et long terme",
+    longTerm: "Long Terme :",
+    maturityImpact: "📈 Améliore la maturité de {dom} de +{val} points",
+    overTitle: "L'Entreprise a Cessé ses Activités",
+    overDesc: "La trésorerie s'est épuisée avant que les opérations ne soient maîtrisées. Les crises se sont accumulées et les réponses improvisées n'ont pas permis de protéger l'entreprise.",
+    reflectTitle: "Réflexion sur ce qui s'est passé",
+    reflectItems: [
+      "→ Avez-vous résolu le goulot d'étranglement le plus critique à chaque tour ?",
+      "→ Vos décisions ont-elles traité les systèmes ou seulement les symptômes ?",
+      "→ Avez-vous documenté et organisé avant de vouloir grandir ?",
+      "→ Avez-vous délégué de réelles responsabilités à l'équipe ?"
+    ],
+    quote: '"Les solutions improvisées traitent les symptômes, pas les causes. L\'entreprise a besoin de systèmes, pas d\'actes héroïques." — Si Abdelmalek Chta',
+    retryBtn: "Réessayer ←",
+    winTitle: "L'Entreprise a Atteint la Stabilité !",
+    finalCash: "Trésorerie Finale",
+    decisionsCount: "Décisions Prises",
+    employeesCount: "Employés",
+    winQuote: '"De l\'artisan à l\'industriel — la vraie transformation ne réside pas dans le chiffre d\'affaires, mais dans les systèmes qui font tourner l\'entreprise sans vous." — Si Abdelmalek Chta',
+    playAgainBtn: "Rejouer ←",
+    avgMaturity: "Maturité Moyenne",
+    currency: "DA",
+    million: "M",
+    thousand: "k",
+    urgency: "Priorité",
+    logTitle: "Historique des Événements et Décisions",
+    monthShort: "M",
+    eventLabel: "Événement",
+    decisionLabel: "Décision",
+    feedbackLabel: "Analyse",
+    systemLabel: "Système",
+    sitLabel: "Situation",
+    ctaDec: "→ Allez à l'onglet <strong>Décisions</strong> pour répondre à cet événement",
+    analysisTitle: "Analyse du Mois",
+    loadingNextMonth: "⏳ Le mois suivant se charge...",
+    matLabels: ["", "Improvisé", "Répétitif", "Documenté", "Mesuré", "Optimisé"]
+  }
+};
+
+const INDUSTRIES = [
+  {
+    id: "btp",
+    icon: "🏗️",
+    name: {
+      ar: "مؤسسة بناء وأشغال عمومية",
+      fr: "Entreprise de BTP & Travaux Publics"
+    },
+    tagline: {
+      ar: "EURL عائلية في قطاع البناء",
+      fr: "EURL familiale dans le BTP"
+    },
+    startCash: 8500000,
+    baseRevenue: 3200000,
+    baseCosts: 2900000,
+    baseCSAT: 68,
+    baseEff: 52,
+    headcount: 18,
+    initialSit: {
+      ar: "عندك 18 خدام، مشاريع راهم يمشوا، بصح أنت وحدك راك تشوف كل شيء. ما كاينش توثيق، ما كاينش إجراءات واضحة. كل ما غبت تنقص المردودية.",
+      fr: "Vous avez 18 employés. Les chantiers avancent, mais vous supervisez tout vous-même. Pas de documentation ni de procédures claires. Dès que vous vous absentez, la productivité chute."
+    },
+    win: {
+      ar: "مؤسستك اليوم تسير وحدها! وضعت الأنظمة، درّبت فريقك، والعمل يمشي بدونك. هذا هو المعنى الحقيقي للتسيير.",
+      fr: "Votre entreprise tourne aujourd'hui d'elle-même ! Vous avez mis en place des systèmes, formé votre équipe, et le travail avance sans vous. C'est le vrai sens du management."
+    }
+  },
+  {
+    id: "import",
+    icon: "📦",
+    name: {
+      ar: "شركة استيراد وتوزيع",
+      fr: "Société d'Import & Distribution"
+    },
+    tagline: {
+      ar: "SARL في الاستيراد والتوزيع الجهوي",
+      fr: "SARL dans l'importation et distribution régionale"
+    },
+    startCash: 12000000,
+    baseRevenue: 5500000,
+    baseCosts: 4900000,
+    baseCSAT: 71,
+    baseEff: 55,
+    headcount: 12,
+    initialSit: {
+      ar: "عندك 12 خدام، مورد وحيد في الخارج، ومشاكل في الجمارك تعاودت. التسيير كاع في راسك وما كتبتش ولا حاجة.",
+      fr: "Vous avez 12 employés, un fournisseur unique à l'étranger, et des blocages répétés en douane. Toute la gestion est dans votre tête, rien n'est écrit."
+    },
+    win: {
+      ar: "شركتك اليوم لها أنظمة واضحة، موردين متنوعين، وفريق يعرف شكون يدير شنو. أنت حررت روحك من الكوتيديان!",
+      fr: "Votre entreprise dispose aujourd'hui de systèmes clairs, de fournisseurs diversifiés, et d'une équipe autonome. Vous vous êtes libéré des tâches quotidiennes !"
+    }
+  },
+  {
+    id: "resto",
+    icon: "🍽️",
+    name: {
+      ar: "مطاعم ومحلات F&B",
+      fr: "Restauration & Cafés (F&B)"
+    },
+    tagline: {
+      ar: "سلسلة محلات أكل في طور التوسع",
+      fr: "Chaîne de restaurants en pleine expansion"
+    },
+    startCash: 4200000,
+    baseRevenue: 2800000,
+    baseCosts: 2500000,
+    baseCSAT: 74,
+    baseEff: 58,
+    headcount: 24,
+    initialSit: {
+      ar: "24 خدام في محلين. رئيس الطاجين يعرف كل شيء في راسه وما وثّقش الوصفات. طالبتك كبار في الأسبوع وكوزينك ما يقدرش يوفق.",
+      fr: "24 employés sur 2 points de vente. Le chef cuisinier garde toutes les recettes en tête. Forte demande le week-end et la cuisine n'arrive pas à suivre."
+    },
+    win: {
+      ar: "محلاتك اليوم تخدم بجودة موحدة! الوصفات موثقة، الإجراءات واضحة، وقادر توسع بدون ما تكون حاضر في كل مكان.",
+      fr: "Vos restaurants servent aujourd'hui une qualité uniforme ! Les recettes sont documentées, les procédures sont claires, et vous pouvez vous étendre sans être présent partout."
+    }
+  },
+  {
+    id: "tech",
+    icon: "💻",
+    name: {
+      ar: "شركة خدمات رقمية وIT",
+      fr: "Agence Digitale & E-Services IT"
+    },
+    tagline: {
+      ar: "شركة تطوير وحلول رقمية",
+      fr: "Entreprise de développement et solutions digitales"
+    },
+    startCash: 6800000,
+    baseRevenue: 2200000,
+    baseCosts: 2600000,
+    baseCSAT: 66,
+    baseEff: 61,
+    headcount: 8,
+    initialSit: {
+      ar: "8 خدامين، تخسر كل شهر. المطور الأول يشدّ كل خيوط المشاريع وما وثّق ولا حاجة. ما عندكش استراتيجية واضحة للنمو.",
+      fr: "8 employés, déficit mensuel. Le développeur principal détient tout le savoir technique sans aucune documentation. Aucune stratégie claire de croissance."
+    },
+    win: {
+      ar: "شركتك الرقمية اليوم تمشي! العمليات موثقة، الفريق مستقل، وعندك رؤية استراتيجية واضحة. من الحداد للصناعي!",
+      fr: "Votre entreprise numérique tourne aujourd'hui ! Les processus sont documentés, l'équipe est autonome, et vous avez une vision stratégique claire. De l'artisan à l'industriel !"
+    }
+  }
+];
+
+const PHASES = [
+  {
+    name: {
+      ar: "مرحلة الحداد",
+      fr: "Phase Artisanale"
+    },
+    color: "#B71C1C"
+  },
+  {
+    name: {
+      ar: "الفوضى الأولى",
+      fr: "Premier Chaos"
+    },
+    color: "#BF5700"
+  },
+  {
+    name: {
+      ar: "التنظيم",
+      fr: "Organisation"
+    },
+    color: "#B8860B"
+  },
+  {
+    name: {
+      ar: "التحسين",
+      fr: "Optimisation"
+    },
+    color: "#1B6B3A"
+  },
+  {
+    name: {
+      ar: "التوسع",
+      fr: "Expansion"
+    },
+    color: "#3949AB"
+  }
+];
+
+const EVENTS = {
+  btp: [
+    {
+      id: "b1",
+      type: "crisis",
+      icon: "🚨",
+      title: {
+        ar: "المورد الرئيسي رفع الأسعار 25%",
+        fr: "Le fournisseur principal augmente ses tarifs de 25%"
+      },
+      desc: {
+        ar: "مورد مواد البناء اللي تعمل معه من سنين، بدّل الشروط بدون إشعار. ثلاث مشاريع في الطريق وما عندكش بديل.",
+        fr: "Votre fournisseur de matériaux historique change les conditions sans préavis. Trois projets sont en cours et vous n'avez pas d'alternative immédiate."
+      },
+      efx: { cash: -800000, eff: -8, csat: -5 },
+      urgency: { ar: "عاجل", fr: "Urgent" },
+      lesson: {
+        ar: "التبعية لمورد وحيد من أخطر نقاط الضعف في أي شركة.",
+        fr: "La dépendance à un seul fournisseur est l'une des faiblesses les plus critiques d'une entreprise."
+      }
+    },
+    {
+      id: "b2",
+      type: "people",
+      icon: "👷",
+      title: {
+        ar: "مدير الأشغال قدّم استقالته",
+        fr: "Démission du conducteur de travaux"
+      },
+      desc: {
+        ar: "المدير التقني اللي يعرف كل شيء في رأسه قرر يمشي لمنافس. وراه 3 ورشات في وسط الخدمة.",
+        fr: "Le directeur technique, qui gère tout en tête, décide de partir chez un concurrent. Il laisse 3 chantiers en pleine exécution."
+      },
+      efx: { eff: -20, csat: -12 },
+      urgency: { ar: "عاجل", fr: "Urgent" },
+      lesson: {
+        ar: "الاعتماد على شخص وحيد بدون توثيق = خطر وجودي على الشركة.",
+        fr: "Dépendre d'une seule personne clé sans documentation est un risque existentiel."
+      }
+    },
+    {
+      id: "b3",
+      type: "opportunity",
+      icon: "🌟",
+      title: {
+        ar: "صفقة مع بلدية للسكن الاجتماعي",
+        fr: "Contrat de logement social avec l'APC"
+      },
+      desc: {
+        ar: "البلدية طلبت عروض لمشروع بناء 50 وحدة سكنية. فرصة ممتازة لكن تحتاج ضعف الطاقة الحالية.",
+        fr: "La mairie (APC) lance un appel d'offres pour 50 logements. Une opportunité en or, mais elle nécessite le double de vos capacités actuelles."
+      },
+      efx: { revenue: 1500000, eff: -5 },
+      urgency: { ar: "متوسط", fr: "Moyen" },
+      lesson: {
+        ar: "الفرص الكبيرة تحتاج قدرة تنظيمية كبيرة. هل أنت مستعد؟",
+        fr: "Les grandes opportunités exigent une grande capacité organisationnelle. Êtes-vous prêt ?"
+      }
+    },
+    {
+      id: "b4",
+      type: "financial",
+      icon: "💸",
+      title: {
+        ar: "عميل ماطل في الدفع 4 أشهر",
+        fr: "Retard de paiement client de 4 mois"
+      },
+      desc: {
+        ar: "زبون كبير (40% من رقم أعمالك) ما دفعش منذ 4 أشهر ويبرر بإجراءات إدارية.",
+        fr: "Un client majeur (40% de votre CA) n'a pas payé depuis 4 mois, justifiant le retard par des lenteurs administratives."
+      },
+      efx: { cash: -2500000, eff: -6 },
+      urgency: { ar: "عاجل", fr: "Urgent" },
+      lesson: {
+        ar: "تركيز العملاء خطر. ما عندكش سياسة واضحة لتحصيل الديون؟",
+        fr: "Concentrer ses revenus sur un seul client est dangereux. Avez-vous une politique de recouvrement claire ?"
+      }
+    },
+    {
+      id: "b5",
+      type: "market",
+      icon: "📉",
+      title: {
+        ar: "منافس جديد برأس مال أجنبي",
+        fr: "Nouveau concurrent à capitaux étrangers"
+      },
+      desc: {
+        ar: "شركة BTP جزائرية-أوروبية دخلت المنطقة بأسعار منخفضة وتجهيزات حديثة.",
+        fr: "Une coentreprise BTP algéro-européenne s'implante dans votre région avec des prix agressifs et du matériel moderne."
+      },
+      efx: { revenue: -600000, csat: -6 },
+      urgency: { ar: "متوسط", fr: "Moyen" },
+      lesson: {
+        ar: "المنافسة الحقيقية تحتاج تميزاً واضحاً، ليس فقط سعراً.",
+        fr: "La vraie concurrence requiert une proposition de valeur distincte, pas seulement une baisse des prix."
+      }
+    },
+    {
+      id: "b6",
+      type: "ops",
+      icon: "⚠️",
+      title: {
+        ar: "حادث عمل في الورشة",
+        fr: "Accident de travail sur le chantier"
+      },
+      desc: {
+        ar: "عامل تعرض لإصابة خفيفة بسبب عدم احترام إجراءات السلامة. التفتيش سيأتي.",
+        fr: "Un ouvrier subit une blessure légère due au non-respect des règles de sécurité. Une inspection du travail est imminente."
+      },
+      efx: { cash: -400000, eff: -10, csat: -8 },
+      urgency: { ar: "عاجل", fr: "Urgent" },
+      lesson: {
+        ar: "غياب إجراءات السلامة الموثقة = خطر قانوني ومالي دائم.",
+        fr: "L'absence de procédures de sécurité formalisées est un risque juridique et financier permanent."
+      }
+    }
+  ],
+  import: [
+    {
+      id: "i1",
+      type: "crisis",
+      icon: "🚢",
+      title: {
+        ar: "البضاعة محجوزة في الجمارك",
+        fr: "Marchandise bloquée en douane"
+      },
+      desc: {
+        ar: "شحنة بقيمة 15 مليون دج محجوزة بسبب وثائق ناقصة. التأخير يعطل 3 عملاء رئيسيين.",
+        fr: "Un conteneur d'une valeur de 15 millions DA est bloqué en douane pour document manquant. Le retard paralyse vos 3 plus grands clients."
+      },
+      efx: { cash: -1200000, csat: -15, eff: -12 },
+      urgency: { ar: "عاجل", fr: "Urgent" },
+      lesson: {
+        ar: "إجراءات الاستيراد الموثقة والمتابعة الدقيقة تمنع هذا النوع من الأزمات.",
+        fr: "Des processus d'importation formalisés et un suivi rigoureux préviennent ce genre d'incidents."
+      }
+    },
+    {
+      id: "i2",
+      type: "financial",
+      icon: "💸",
+      title: {
+        ar: "ارتفاع سعر الصرف أثّر على تكاليف الاستيراد",
+        fr: "Fluctuation des taux de change sur l'import"
+      },
+      desc: {
+        ar: "تراجع الدينار رفع تكلفة البضاعة 18% بدون أن ترفع أسعارك للزبائن.",
+        fr: "La baisse du Dinar augmente le coût d'achat de vos marchandises de 18% alors que vos prix de vente locaux restent inchangés."
+      },
+      efx: { cash: -900000, eff: -5 },
+      urgency: { ar: "متوسط", fr: "Moyen" },
+      lesson: {
+        ar: "هل عندك استراتيجية تسعير تحمي هامش الربح عند تغير السعر؟",
+        fr: "Avez-vous une stratégie de prix protégeant vos marges en cas de dépréciation de la monnaie ?"
+      }
+    },
+    {
+      id: "i3",
+      type: "ops",
+      icon: "📦",
+      title: {
+        ar: "المخزون نقص على منتج رئيسي",
+        fr: "Rupture de stock sur un produit phare"
+      },
+      desc: {
+        ar: "نقص في المخزون على منتج يمثل 30% من مبيعاتك. العملاء يهددون بالتحول للمنافس.",
+        fr: "Rupture sur un produit représentant 30% de votre chiffre d'affaires. Vos clients menacent de s'approvisionner chez le concurrent."
+      },
+      efx: { revenue: -800000, csat: -12 },
+      urgency: { ar: "عاجل", fr: "Urgent" },
+      lesson: {
+        ar: "بدون نظام متابعة المخزون، هذا سيتكرر.",
+        fr: "Sans système de gestion et de prévision des stocks, ces ruptures se reproduiront."
+      }
+    },
+    {
+      id: "i4",
+      type: "people",
+      icon: "👤",
+      title: {
+        ar: "المندوب التجاري الأول غادر المؤسسة",
+        fr: "Départ du meilleur commercial"
+      },
+      desc: {
+        ar: "مندوبك الأول اللي يعرف كل الزبائن شخصياً قرر يفتح شركته. ثلثا العملاء تعاملوا معه مباشرة.",
+        fr: "Votre meilleur commercial qui connaît tous vos clients personnellement démissionne pour se lancer à son compte. La majorité des clients le suivent."
+      },
+      efx: { revenue: -1200000, eff: -15, csat: -10 },
+      urgency: { ar: "عاجل", fr: "Urgent" },
+      lesson: {
+        ar: "علاقات الزبائن يجب أن تكون ملكية الشركة، ليس الفرد.",
+        fr: "Le portefeuille clients doit appartenir à l'entreprise, pas à l'individu."
+      }
+    },
+    {
+      id: "i5",
+      type: "opportunity",
+      icon: "🤝",
+      title: {
+        ar: "سلسلة متاجر تطلب شراكة توزيع",
+        fr: "Une chaîne de magasins propose un partenariat"
+      },
+      desc: {
+        ar: "سلسلة متاجر وطنية تريد توزيعاً حصرياً لخطك الرئيسي في 8 ولايات.",
+        fr: "Une enseigne nationale de distribution demande l'exclusivité de votre gamme principale sur 8 wilayas."
+      },
+      efx: { revenue: 2500000, eff: -8 },
+      urgency: { ar: "متوسط", fr: "Moyen" },
+      lesson: {
+        ar: "الفرص الكبيرة تتطلب إجراءات ومعايير خدمة موثقة.",
+        fr: "Les opportunités de grande envergure nécessitent des procédures et des standards de service documentés."
+      }
+    },
+    {
+      id: "i6",
+      type: "market",
+      icon: "🏪",
+      title: {
+        ar: "تاجر تجزئة كبير يبيع بأسعار الجملة",
+        fr: "Un grand détaillant casse les prix de gros"
+      },
+      desc: {
+        ar: "متجر كبير بدأ يبيع مباشرة للأفراد بأسعار قريبة من أسعارك الجملة.",
+        fr: "Un grand point de vente se met à vendre directement aux particuliers à des prix proches de vos prix de gros."
+      },
+      efx: { revenue: -700000, csat: -5 },
+      urgency: { ar: "متوسط", fr: "Moyen" },
+      lesson: {
+        ar: "ما عندكش تمييز واضح للقيمة التي تقدمها للزبون؟",
+        fr: "Avez-vous une différenciation claire de votre valeur ajoutée pour vos clients ?"
+      }
+    }
+  ],
+  resto: [
+    {
+      id: "r1",
+      type: "people",
+      icon: "👨‍🍳",
+      title: {
+        ar: "رئيس الطاجين مريض أسبوعين",
+        fr: "Le chef cuisinier malade pendant 2 semaines"
+      },
+      desc: {
+        ar: "الطباخ الأساسي اللي في راسه كل الوصفات مريض. الجودة تذبذبت والزبائن يلاحظون.",
+        fr: "Votre chef cuisinier, qui détient toutes les recettes secrètes en tête, est absent. La qualité baisse et les clients s'en plaignent."
+      },
+      efx: { csat: -18, eff: -22, revenue: -500000 },
+      urgency: { ar: "عاجل", fr: "Urgent" },
+      lesson: {
+        ar: "الوصفات الموثقة والإجراءات المكتوبة تحل هذه المشكلة للأبد.",
+        fr: "Les fiches recettes et les process écrits résolvent ce problème définitivement."
+      }
+    },
+    {
+      id: "r2",
+      type: "ops",
+      icon: "🏥",
+      title: {
+        ar: "تفتيش النظافة والسلامة الغذائية",
+        fr: "Contrôle d'hygiène inopiné"
+      },
+      desc: {
+        ar: "مراقبة الصحة جاءت بدون إشعار. كشفت نواقص في توثيق مراقبة درجات الحرارة.",
+        fr: "Les inspecteurs de l'hygiène arrivent à l'improviste et relèvent des lacunes dans le suivi obligatoire des températures."
+      },
+      efx: { cash: -250000, csat: -8, eff: -10 },
+      urgency: { ar: "عاجل", fr: "Urgent" },
+      lesson: {
+        ar: "إجراءات النظافة الموثقة ليست ترفاً، هي ضرورة قانونية وتجارية.",
+        fr: "Les procédures d'hygiène documentées ne sont pas un luxe, c'est une obligation légale et commerciale."
+      }
+    },
+    {
+      id: "r3",
+      type: "market",
+      icon: "📣",
+      title: {
+        ar: "ريلز فيرال على وسائل التواصل!",
+        fr: "Une vidéo Reel devient virale !"
+      },
+      desc: {
+        ar: "زبون نشر فيديو عن محلك وصل لمليون مشاهدة. ضغط هائل على المطبخ وطوابير طويلة.",
+        fr: "Un client publie un Reels sur votre restaurant qui dépasse le million de vues. Ruée de clients, files d'attente et cuisine submergée."
+      },
+      efx: { revenue: 1200000, eff: -15, csat: -10 },
+      urgency: { ar: "متوسط", fr: "Moyen" },
+      lesson: {
+        ar: "النمو السريع بدون أنظمة يمكن أن يضر بالسمعة بدل أن يبنيها.",
+        fr: "Une croissance ultra-rapide sans systèmes stables peut nuire à votre réputation au lieu de la construire."
+      }
+    },
+    {
+      id: "r4",
+      type: "financial",
+      icon: "💸",
+      title: {
+        ar: "ارتفاع أسعار المواد الغذائية 20%",
+        fr: "Hausse des matières premières de 20%"
+      },
+      desc: {
+        ar: "زيادة في أسعار الزيت واللحوم والخضر. هامش ربحك انخفض لأقل من 8%.",
+        fr: "Flambée des prix de l'huile, de la viande et des légumes. Votre marge nette s'effondre en dessous des 8%."
+      },
+      efx: { cash: -400000, eff: -6 },
+      urgency: { ar: "متوسط", fr: "Moyen" },
+      lesson: {
+        ar: "هل عندك هيكل تكاليف محسوب بدقة يسمح باتخاذ قرار السعر بذكاء؟",
+        fr: "Disposez-vous d'une structure de coûts analytique précise pour répercuter les prix intelligemment ?"
+      }
+    },
+    {
+      id: "r5",
+      type: "opportunity",
+      icon: "🤝",
+      title: {
+        ar: "طلب كاترينج لمؤسسة كبيرة — 80 وجبة يومياً",
+        fr: "Contrat de restauration d'entreprise (80 repas/jour)"
+      },
+      desc: {
+        ar: "شركة صناعية قريبة تريد توفير وجبات الغداء لعمالها. عقد 6 أشهر مضمون.",
+        fr: "Une usine voisine cherche un traiteur pour le repas de ses ouvriers. Un contrat de 6 mois garanti."
+      },
+      efx: { revenue: 1800000, eff: -10 },
+      urgency: { ar: "متوسط", fr: "Moyen" },
+      lesson: {
+        ar: "التنويع في قنوات المبيعات يقلل الخطر ويزيد الاستقرار.",
+        fr: "La diversification des canaux de vente réduit les risques et renforce votre stabilité."
+      }
+    },
+    {
+      id: "r6",
+      type: "market",
+      icon: "🍔",
+      title: {
+        ar: "فرانشايز أجنبي فتح قريب منك",
+        fr: "Franchise étrangère à proximité"
+      },
+      desc: {
+        ar: "علامة فاست فود معروفة فتحت فرعاً على بعد 300 متر منك بتسويق مكثف.",
+        fr: "Une grande chaîne internationale de fast-food ouvre à 300m avec une campagne marketing de choc."
+      },
+      efx: { revenue: -400000, csat: -6 },
+      urgency: { ar: "متوسط", fr: "Moyen" },
+      lesson: {
+        ar: "الهوية المحلية والجودة الأصيلة هي أقوى سلاح ضد الفرانشايز.",
+        fr: "L'identité locale et la régularité de la qualité sont vos meilleurs atouts face aux franchises."
+      }
+    }
+  ],
+  tech: [
+    {
+      id: "t1",
+      type: "people",
+      icon: "💻",
+      title: {
+        ar: "المطور الرئيسي مريض 3 أسابيع",
+        fr: "Le développeur principal malade 3 semaines"
+      },
+      desc: {
+        ar: "المطور الوحيد اللي يفهم في الكود الأساسي للمشاريع مريض. 4 مشاريع واقفة.",
+        fr: "Le développeur qui maîtrise l'architecture centrale du projet est absent. Quatre livraisons clients sont gelées."
+      },
+      efx: { eff: -25, csat: -18 },
+      urgency: { ar: "عاجل", fr: "Urgent" },
+      lesson: {
+        ar: "Bus factor = 1 هي أخطر وضعية في أي شركة تقنية.",
+        fr: "Un 'Bus Factor' de 1 est la situation la plus vulnérable pour une entreprise technologique."
+      }
+    },
+    {
+      id: "t2",
+      type: "financial",
+      icon: "💸",
+      title: {
+        ar: "عميل كبير يرفض الدفع النهائي",
+        fr: "Un grand client refuse le paiement final"
+      },
+      desc: {
+        ar: "عميل يمثل 35% من رقم أعمالك يرفض الدفع ويدّعي نواقص. ما عندكش عقد واضح.",
+        fr: "Un client représentant 35% de vos revenus refuse de régler le solde, prétextant des bugs. Vos contrats manquent de clarté."
+      },
+      efx: { cash: -1800000, csat: -15 },
+      urgency: { ar: "عاجل", fr: "Urgent" },
+      lesson: {
+        ar: "عقود محددة المواصفات وبروتوكول استلام واضح تحمي حقوقك.",
+        fr: "Des contrats spécifiant le cahier des charges et un protocole de recette clair protègent vos droits."
+      }
+    },
+    {
+      id: "t3",
+      type: "market",
+      icon: "🤖",
+      title: {
+        ar: "منافس يستعمل الذكاء الاصطناعي بأسعار أرخص",
+        fr: "Un concurrent utilise l'IA pour casser les prix"
+      },
+      desc: {
+        ar: "شركة ناشئة بدأت تقدم خدمات مشابهة بأسعار أقل 40% باستخدام أدوات AI.",
+        fr: "Une startup propose des développements similaires 40% moins chers en automatisant son code via des outils d'IA."
+      },
+      efx: { revenue: -500000, csat: -5 },
+      urgency: { ar: "متوسط", fr: "Moyen" },
+      lesson: {
+        ar: "التخصص في قطاع معين أقوى من المنافسة بالسعر.",
+        fr: "La spécialisation et l'expertise sectorielle l'emportent sur la simple guerre des prix."
+      }
+    },
+    {
+      id: "t4",
+      type: "opportunity",
+      icon: "🌟",
+      title: {
+        ar: "إدارة عمومية تطلب حلاً رقمياً",
+        fr: "Appel d'offres d'une administration publique"
+      },
+      desc: {
+        ar: "إدارة ولائية تطلب تقديم عرض لرقمنة عملياتها الداخلية. ميزانية كبيرة.",
+        fr: "Une direction de wilaya cherche un prestataire pour digitaliser ses flux internes. Budget conséquent."
+      },
+      efx: { revenue: 3000000, eff: -10 },
+      urgency: { ar: "متوسط", fr: "Moyen" },
+      lesson: {
+        ar: "القطاع العام فرص كبيرة لكن يتطلب منهجية وتوثيقاً صارماً.",
+        fr: "Les marchés publics offrent de gros volumes mais exigent une rigueur méthodologique stricte."
+      }
+    },
+    {
+      id: "t5",
+      type: "ops",
+      icon: "⚠️",
+      title: {
+        ar: "انقطاع في خوادم العميل الرئيسي",
+        fr: "Panne de serveurs chez un client majeur"
+      },
+      desc: {
+        ar: "تطبيق طورته لعميل رئيسي توقف 6 ساعات. ما عندكش وثائق تقنية للتدخل السريع.",
+        fr: "Une plateforme développée pour votre premier client est hors service depuis 6h. Vous manquez de documentation d'urgence."
+      },
+      efx: { csat: -20, eff: -12, cash: -300000 },
+      urgency: { ar: "عاجل", fr: "Urgent" },
+      lesson: {
+        ar: "التوثيق التقني وبروتوكولات الطوارئ ليست خيارية في الخدمات الرقمية.",
+        fr: "La documentation technique et les plans de reprise d'activité ne sont pas facultatifs."
+      }
+    },
+    {
+      id: "t6",
+      type: "people",
+      icon: "🎓",
+      title: {
+        ar: "مطور موهوب يبحث عن عمل",
+        fr: "Un développeur talentueux postule chez vous"
+      },
+      desc: {
+        ar: "مطور شاب حاصل على شهادة عليا وخبرة سنتين يطلب منصباً في شركتك.",
+        fr: "Un jeune ingénieur très doué avec 2 ans d'expérience cherche à rejoindre votre équipe."
+      },
+      efx: { eff: -3 },
+      urgency: { ar: "منخفض", fr: "Faible" },
+      lesson: {
+        ar: "الوصف الوظيفي الواضح ومسار التطور المهني يجذب الكفاءات ويبقيها.",
+        fr: "Une fiche de poste transparente et des perspectives d'évolution motivent et retiennent les talents."
+      }
+    }
+  ]
+};
+
+const DECISIONS = {
+  btp: [
+    {
+      id: "bd1",
+      icon: "📋",
+      lbl: {
+        ar: "توثيق إجراءات الورشة",
+        fr: "Documenter les procédures de chantier"
+      },
+      cost: 150000,
+      efx: { eff: 14, cash: -150000 },
+      short: {
+        ar: "كتابة كل إجراءات العمل والسلامة",
+        fr: "Rédiger tous les guides opérationnels et de sécurité"
+      },
+      long: {
+        ar: "يقلل التبعية لأفراد ويسمح بتدريب موظفين جدد بسرعة",
+        fr: "Réduit la dépendance aux individus et permet d'intégrer rapidement les recrues."
+      },
+      mat: { dom: "ops", d: 2 },
+      risk: "low"
+    },
+    {
+      id: "bd2",
+      icon: "👷",
+      lbl: {
+        ar: "توظيف مدير أشغال متمرس",
+        fr: "Recruter un conducteur de travaux senior"
+      },
+      cost: 600000,
+      efx: { eff: 18, cash: -600000, csat: 8 },
+      short: {
+        ar: "يزيد الطاقة الإنتاجية ويخفف الضغط عليك",
+        fr: "Augmente la capacité d'exécution et réduit votre surcharge de travail"
+      },
+      long: {
+        ar: "خطوة نحو التفويض الحقيقي وتحرير وقتك للاستراتيجية",
+        fr: "Un pas majeur vers une vraie délégation pour libérer du temps stratégique."
+      },
+      mat: { dom: "team", d: 2 },
+      risk: "med"
+    },
+    {
+      id: "bd3",
+      icon: "🌐",
+      lbl: {
+        ar: "تنويع الموردين (3 موردين)",
+        fr: "Diversifier les fournisseurs (3 sources)"
+      },
+      cost: 200000,
+      efx: { eff: 10, cash: -200000 },
+      short: {
+        ar: "البحث والتفاوض مع موردين بديلين",
+        fr: "Négocier des contrats cadres avec des fournisseurs alternatifs"
+      },
+      long: {
+        ar: "يزيل نقطة ضعف حرجة ويمنح مرونة في الأسعار",
+        fr: "Élimine un goulet d'étranglement critique et offre un levier de négociation."
+      },
+      mat: { dom: "ops", d: 1 },
+      risk: "low"
+    },
+    {
+      id: "bd4",
+      icon: "📊",
+      lbl: {
+        ar: "برنامج رقمي لتسيير المشاريع",
+        fr: "Déployer un logiciel de suivi de projets"
+      },
+      cost: 350000,
+      efx: { eff: 16, cash: -350000 },
+      short: {
+        ar: "رقمنة متابعة المشاريع والميزانيات",
+        fr: "Digitaliser le suivi des chantiers et des budgets"
+      },
+      long: {
+        ar: "رؤية واضحة على كل الورشات وتقليل الأخطاء المكلفة",
+        fr: "Donne une visibilité globale en temps réel et réduit les erreurs coûteuses."
+      },
+      mat: { dom: "ops", d: 2 },
+      risk: "low"
+    },
+    {
+      id: "bd5",
+      icon: "💰",
+      lbl: {
+        ar: "مراجعة سياسة الأسعار والعقود",
+        fr: "Réviser la politique tarifaire et contractuelle"
+      },
+      cost: 80000,
+      efx: { revenue: 400000, csat: -4, cash: -80000 },
+      short: {
+        ar: "تعديل الأسعار بما يعكس التكاليف الحقيقية",
+        fr: "Ajuster les devis et introduire des clauses de révision de prix"
+      },
+      long: {
+        ar: "تحسين هامش الربح وتصفية العملاء غير المربحين",
+        fr: "Protège les marges et assainit le portefeuille clients."
+      },
+      mat: { dom: "strat", d: 1 },
+      risk: "med"
+    },
+    {
+      id: "bd6",
+      icon: "🎯",
+      lbl: {
+        ar: "خريطة طريق استراتيجية 3 سنوات",
+        fr: "Élaborer un plan stratégique à 3 ans"
+      },
+      cost: 120000,
+      efx: { eff: 8, cash: -120000 },
+      short: {
+        ar: "تحديد أهداف 3 سنوات ومشاريع أولوية",
+        fr: "Définir les objectifs de croissance et les chantiers clés"
+      },
+      long: {
+        ar: "الفريق يعرف أين الشركة ذاهبة وكيف يساهم كل واحد",
+        fr: "L'équipe s'aligne sur un objectif commun et comprend sa contribution."
+      },
+      mat: { dom: "strat", d: 2 },
+      risk: "low"
+    }
+  ],
+  import: [
+    {
+      id: "id1",
+      icon: "🌐",
+      lbl: {
+        ar: "تنويع المصادر (مورد ثانٍ)",
+        fr: "Diversifier les sources (2e fournisseur)"
+      },
+      cost: 300000,
+      efx: { eff: 10, cash: -300000 },
+      short: {
+        ar: "إيجاد موردين بديلين في دول مختلفة",
+        fr: "Identifier et qualifier des fournisseurs dans d'autres régions"
+      },
+      long: {
+        ar: "يحمي الشركة من أي أزمة مع مورد وحيد",
+        fr: "Sécurise les approvisionnements en cas de blocage d'un canal."
+      },
+      mat: { dom: "ops", d: 1 },
+      risk: "low"
+    },
+    {
+      id: "id2",
+      icon: "📦",
+      lbl: {
+        ar: "نظام تسيير المخزون الرقمي",
+        fr: "Implémenter un système WMS d'inventaire"
+      },
+      cost: 280000,
+      efx: { eff: 18, cash: -280000 },
+      short: {
+        ar: "رقمنة كاملة لحركة المخزون",
+        fr: "Déployer un suivi digital des entrées, sorties et alertes"
+      },
+      long: {
+        ar: "تفادي النفاد والتكديس وتحسين دورة الاستيراد",
+        fr: "Évite les ruptures ou sur-stockages et optimise les flux financiers."
+      },
+      mat: { dom: "ops", d: 2 },
+      risk: "low"
+    },
+    {
+      id: "id3",
+      icon: "📋",
+      lbl: {
+        ar: "توثيق إجراءات التخليص الجمركي",
+        fr: "Formaliser les processus de dédouanement"
+      },
+      cost: 100000,
+      efx: { eff: 10, cash: -100000 },
+      short: {
+        ar: "كتابة كل وثائق الاستيراد خطوة بخطوة",
+        fr: "Rédiger des check-lists pour les dossiers administratifs"
+      },
+      long: {
+        ar: "يقلل التأخيرات ويمكن أي موظف من متابعة الملفات",
+        fr: "Évite les oublis de conformité et accélère le transit portuaire."
+      },
+      mat: { dom: "ops", d: 1 },
+      risk: "low"
+    },
+    {
+      id: "id4",
+      icon: "👤",
+      lbl: {
+        ar: "توظيف مدير تجاري متخصص",
+        fr: "Embaucher un directeur commercial"
+      },
+      cost: 500000,
+      efx: { revenue: 800000, cash: -500000, eff: 8 },
+      short: {
+        ar: "مدير يطور علاقات العملاء ويوسع الشبكة",
+        fr: "Recruter un profil expérimenté pour manager l'équipe de vente"
+      },
+      long: {
+        ar: "علاقات الزبائن تصبح ملك الشركة لا الأفراد",
+        fr: "L'institutionnalisation des comptes clients évite les fuites de portefeuille."
+      },
+      mat: { dom: "team", d: 1 },
+      risk: "med"
+    },
+    {
+      id: "id5",
+      icon: "💳",
+      lbl: {
+        ar: "سياسة واضحة للتسعير والتحصيل",
+        fr: "Établir une politique de crédit et recouvrement"
+      },
+      cost: 80000,
+      efx: { cash: 600000, eff: 6, csat: -3 },
+      short: {
+        ar: "تحديد شروط الدفع والتسعير بالعقود",
+        fr: "Instaurer des limites de crédit et des relances systématiques"
+      },
+      long: {
+        ar: "يحمي التدفق النقدي ويقلل ديون العملاء",
+        fr: "Sécurise le besoin en fonds de roulement (BFR) et diminue les créances."
+      },
+      mat: { dom: "strat", d: 1 },
+      risk: "med"
+    },
+    {
+      id: "id6",
+      icon: "🎯",
+      lbl: {
+        ar: "التخصص في قطاع مستهدف",
+        fr: "Se spécialiser sur un segment de marché"
+      },
+      cost: 150000,
+      efx: { eff: 8, revenue: 500000, cash: -150000 },
+      short: {
+        ar: "التخصص في قطاع بدل توزيع الجهود",
+        fr: "Concentrer les gammes sur un secteur d'activité précis"
+      },
+      long: {
+        ar: "موقع تنافسي أقوى وهامش ربح أعلى",
+        fr: "Construit une image d'expert, permettant de meilleures marges."
+      },
+      mat: { dom: "strat", d: 2 },
+      risk: "low"
+    }
+  ],
+  resto: [
+    {
+      id: "rd1",
+      icon: "📖",
+      lbl: {
+        ar: "توثيق كل الوصفات والإجراءات",
+        fr: "Rédiger le manuel des recettes et process"
+      },
+      cost: 120000,
+      efx: { eff: 16, csat: 8, cash: -120000 },
+      short: {
+        ar: "كتابة وتصوير كل الوصفات والكميات بدقة",
+        fr: "Documenter les fiches techniques des plats et guides de service"
+      },
+      long: {
+        ar: "الجودة لم تعد مرتبطة بشخص معين، الجميع يمكنه التطبيق",
+        fr: "La régularité du goût n'est plus dépendante d'un chef. Facilite le recrutement."
+      },
+      mat: { dom: "ops", d: 2 },
+      risk: "low"
+    },
+    {
+      id: "rd2",
+      icon: "👨‍🍳",
+      lbl: {
+        ar: "تعيين مشرف على المطبخ",
+        fr: "Nommer un manager de cuisine"
+      },
+      cost: 360000,
+      efx: { eff: 12, csat: 10, cash: -360000 },
+      short: {
+        ar: "شخص مسؤول عن الجودة والتنسيق داخل المطبخ",
+        fr: "Nommer un relais pour superviser l'exécution et l'approvisionnement"
+      },
+      long: {
+        ar: "يحرر الطاجين الرئيسي للإبداع والتطوير",
+        fr: "Décharge le chef créatif des contraintes administratives et quotidiennes."
+      },
+      mat: { dom: "team", d: 1 },
+      risk: "med"
+    },
+    {
+      id: "rd3",
+      icon: "📅",
+      lbl: {
+        ar: "نظام الحجز والتوقع",
+        fr: "Installer un système de réservation & prévision"
+      },
+      cost: 90000,
+      efx: { eff: 12, revenue: 400000, cash: -90000 },
+      short: {
+        ar: "تطبيق حجز يمنح رؤية على الطلب المتوقع",
+        fr: "Mettre en place une gestion en ligne pour anticiper les flux"
+      },
+      long: {
+        ar: "يسمح بتحضير أحسن وتقليل الهدر وتحسين التجربة",
+        fr: "Optimise la préparation des ingrédients (mise en place) et réduit les pertes."
+      },
+      mat: { dom: "ops", d: 1 },
+      risk: "low"
+    },
+    {
+      id: "rd4",
+      icon: "✂️",
+      lbl: {
+        ar: "تبسيط القائمة (50% أقل)",
+        fr: "Simplifier la carte de 50%"
+      },
+      cost: 60000,
+      efx: { eff: 20, csat: 6, revenue: -150000, cash: -60000 },
+      short: {
+        ar: "حذف الأصناف الأقل مبيعاً وتركيز الجهد",
+        fr: "Retirer les plats complexes ou peu rentables"
+      },
+      long: {
+        ar: "يقلل تعقيد المطبخ ويحسن الجودة والسرعة بشكل كبير",
+        fr: "Simplifie le stockage, augmente la vitesse de service et améliore la fraîcheur."
+      },
+      mat: { dom: "ops", d: 2 },
+      risk: "med"
+    },
+    {
+      id: "rd5",
+      icon: "🤝",
+      lbl: {
+        ar: "التفاوض مع موردين موحدين",
+        fr: "Négocier avec des fournisseurs de référence"
+      },
+      cost: 50000,
+      efx: { cash: 300000, eff: 5 },
+      short: {
+        ar: "عقود شهرية مع موردين محليين بأسعار ثابتة",
+        fr: "Signer des contrats de livraison à prix bloqué avec des producteurs locaux"
+      },
+      long: {
+        ar: "تثبيت التكاليف وتقليل تقلبات الأسعار",
+        fr: "Stabilise les coûts matières et réduit le temps passé à négocier chaque matin."
+      },
+      mat: { dom: "ops", d: 1 },
+      risk: "low"
+    },
+    {
+      id: "rd6",
+      icon: "🎯",
+      lbl: {
+        ar: "استراتيجية التوسع المدروسة",
+        fr: "Planifier une stratégie d'expansion structurée"
+      },
+      cost: 200000,
+      efx: { eff: 8, cash: -200000 },
+      short: {
+        ar: "خريطة طريق للتوسع محددة المعالم",
+        fr: "Définir les critères d'implantation et le modèle financier"
+      },
+      long: {
+        ar: "التوسع الصحي المبني على أنظمة لا على الحضور الشخصي",
+        fr: "Garantit que le développement de nouveaux sites repose sur des process reproductibles."
+      },
+      mat: { dom: "strat", d: 2 },
+      risk: "low"
+    }
+  ],
+  tech: [
+    {
+      id: "td1",
+      icon: "📝",
+      lbl: {
+        ar: "توثيق الكود والعمليات التقنية",
+        fr: "Documenter le code & les architectures"
+      },
+      cost: 180000,
+      efx: { eff: 20, cash: -180000 },
+      short: {
+        ar: "كتابة Documentation شاملة لكل المشاريع",
+        fr: "Rédiger des guides d'architecture, d'API et d'onboarding technique"
+      },
+      long: {
+        ar: "يقضي على Bus Factor ويسمح لأي مطور بالتدخل",
+        fr: "Supprime le goulet d'étranglement des connaissances uniques et sécurise la maintenance."
+      },
+      mat: { dom: "ops", d: 2 },
+      risk: "low"
+    },
+    {
+      id: "td2",
+      icon: "📊",
+      lbl: {
+        ar: "قوالب عقود واضحة المواصفات",
+        fr: "Standardiser les modèles de contrats & livrables"
+      },
+      cost: 120000,
+      efx: { cash: 500000, eff: 8, csat: 6 },
+      short: {
+        ar: "عقود تحدد المواصفات والاستلام والدفع بدقة",
+        fr: "Concevoir des contrats types limitant les dérives de périmètre projet"
+      },
+      long: {
+        ar: "تحمي الشركة قانونياً وتحسن إدارة التوقعات",
+        fr: "Protège les droits financiers et gère efficacement les attentes clients."
+      },
+      mat: { dom: "ops", d: 1 },
+      risk: "low"
+    },
+    {
+      id: "td3",
+      icon: "👤",
+      lbl: {
+        ar: "توظيف Tech Lead (مطور أول)",
+        fr: "Recruter un Tech Lead expérimenté"
+      },
+      cost: 800000,
+      efx: { eff: 22, cash: -800000 },
+      short: {
+        ar: "قيادة تقنية تشرف على الجودة والمعايير",
+        fr: "Embaucher un profil senior pour encadrer et former l'équipe"
+      },
+      long: {
+        ar: "يبني ثقافة تقنية قوية ويقلل الاعتماد على شخص واحد",
+        fr: "Établit de bonnes pratiques et réduit votre charge de relecture de code."
+      },
+      mat: { dom: "team", d: 2 },
+      risk: "med"
+    },
+    {
+      id: "td4",
+      icon: "🎯",
+      lbl: {
+        ar: "التخصص في قطاع واحد",
+        fr: "Nicher l'agence sur un secteur vertical"
+      },
+      cost: 100000,
+      efx: { revenue: 600000, eff: 10, cash: -100000 },
+      short: {
+        ar: "اختيار قطاع واحد والتميز فيه",
+        fr: "Cibler uniquement une industrie (ex: e-commerce ou logistique)"
+      },
+      long: {
+        ar: "موقع تنافسي أقوى وأسعار أعلى مع نفس الجهد",
+        fr: "Vous positionne en expert incontournable, justifiant des tarifs premium."
+      },
+      mat: { dom: "strat", d: 2 },
+      risk: "low"
+    },
+    {
+      id: "td5",
+      icon: "🔧",
+      lbl: {
+        ar: "بروتوكول صيانة وطوارئ موثق",
+        fr: "Mettre en place un plan de continuité (SLA)"
+      },
+      cost: 150000,
+      efx: { csat: 12, eff: 10, cash: -150000 },
+      short: {
+        ar: "إجراءات تدخل سريع موثقة لكل نوع من الأعطال",
+        fr: "Établir des checklists d'urgence pour la résolution des pannes"
+      },
+      long: {
+        ar: "تحسين SLA وثقة العملاء وتقليل خسائر الانقطاعات",
+        fr: "Garantit des temps de résolution rapides, renforçant la confiance contractuelle."
+      },
+      mat: { dom: "ops", d: 1 },
+      risk: "low"
+    },
+    {
+      id: "td6",
+      icon: "📅",
+      lbl: {
+        ar: "روتين تسيير أسبوعي للفريق",
+        fr: "Instaurer des rituels agiles hebdomadaires"
+      },
+      cost: 50000,
+      efx: { eff: 12, csat: 5, cash: -50000 },
+      short: {
+        ar: "اجتماع أسبوعي منظم مع أجندة وأهداف واضحة",
+        fr: "Organiser des stand-ups et des revues de sprints structurées"
+      },
+      long: {
+        ar: "الفريق يصبح مستقلاً أكثر وأقل حاجة للتدخل اليومي",
+        fr: "Rend l'équipe plus autonome et alignée, limitant le micro-management."
+      },
+      mat: { dom: "team", d: 2 },
+      risk: "low"
+    }
+  ]
+};
+
+
+// ==========================================================================
+// app.js contents merged directly
+// ==========================================================================
+
+
+// ==========================================================================
+// Web Audio Synth for Standalone SFX (Zero assets overhead)
+// ==========================================================================
+class SoundSynth {
+  constructor() {
+    this.ctx = null;
+    this.enabled = true;
+  }
+
+  init() {
+    if (!this.ctx) {
+      this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+  }
+
+  playClick() {
+    if (!this.enabled) return;
+    this.init();
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+
+    osc.frequency.setValueAtTime(800, this.ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(150, this.ctx.currentTime + 0.1);
+    gain.gain.setValueAtTime(0.05, this.ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.1);
+
+    osc.start();
+    osc.stop(this.ctx.currentTime + 0.1);
+  }
+
+  playCoin() {
+    if (!this.enabled) return;
+    this.init();
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+
+    osc.frequency.setValueAtTime(987.77, this.ctx.currentTime); // B5
+    osc.frequency.setValueAtTime(1318.51, this.ctx.currentTime + 0.08); // E6
+    gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.35);
+
+    osc.start();
+    osc.stop(this.ctx.currentTime + 0.35);
+  }
+
+  playWarning() {
+    if (!this.enabled) return;
+    this.init();
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(150, this.ctx.currentTime);
+    osc.frequency.linearRampToValueAtTime(300, this.ctx.currentTime + 0.25);
+    gain.gain.setValueAtTime(0.06, this.ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.3);
+
+    osc.start();
+    osc.stop(this.ctx.currentTime + 0.3);
+  }
+
+  playWin() {
+    if (!this.enabled) return;
+    this.init();
+    const now = this.ctx.currentTime;
+    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+    notes.forEach((freq, idx) => {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+      gain.gain.setValueAtTime(0.06, now + idx * 0.1);
+      gain.gain.linearRampToValueAtTime(0.01, now + idx * 0.1 + 0.4);
+      osc.start(now + idx * 0.1);
+      osc.stop(now + idx * 0.1 + 0.45);
+    });
+  }
+
+  playGameOver() {
+    if (!this.enabled) return;
+    this.init();
+    const now = this.ctx.currentTime;
+    const notes = [293.66, 261.63, 220.00, 146.83]; // D4, C4, A3, D3
+    notes.forEach((freq, idx) => {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.frequency.setValueAtTime(freq, now + idx * 0.15);
+      gain.gain.setValueAtTime(0.08, now + idx * 0.15);
+      gain.gain.linearRampToValueAtTime(0.01, now + idx * 0.15 + 0.5);
+      osc.start(now + idx * 0.15);
+      osc.stop(now + idx * 0.15 + 0.65);
+    });
+  }
+}
+
+const sfx = new SoundSynth();
+
+// ==========================================================================
+// Game State Manager
+// ==========================================================================
+let lang = 'ar';
+let activeTab = 'dash';
+let S = null; // Current Game State
+
+// Utility functions
+function clamp(val, min, max) {
+  return Math.min(max, Math.max(min, val));
+}
+
+function t(key) {
+  return LANGUAGES[lang][key] || key;
+}
+
+function localText(obj) {
+  if (!obj) return '';
+  return obj[lang] || obj['ar'] || '';
+}
+
+function formatDZD(amount) {
+  const abs = Math.abs(amount);
+  const suffix = lang === 'ar' ? ` ${t('currency')}` : ` ${t('currency')}`;
+  
+  if (abs >= 1000000) {
+    return (amount < 0 ? '-' : '') + (abs / 1000000).toFixed(1) + t('million') + suffix;
+  }
+  if (abs >= 1000) {
+    return (amount < 0 ? '-' : '') + (abs / 1000).toFixed(0) + t('thousand') + suffix;
+  }
+  return amount.toLocaleString() + suffix;
+}
+
+// Update DOM elements with active language static strings
+function updateStaticTranslations() {
+  document.documentElement.lang = lang;
+  document.body.className = lang === 'ar' ? 'rtl' : '';
+  
+  // Header Logo
+  document.getElementById('header-logo-text').textContent = t('title');
+
+  // Screen 1: Intro
+  document.getElementById('intro-badge').textContent = t('introDesc');
+  document.getElementById('intro-title').textContent = t('title');
+  document.getElementById('intro-subtitle').textContent = t('subtitle');
+  document.getElementById('intro-desc').innerHTML = t('introDesc');
+  document.getElementById('txt-start-btn').textContent = t('startBtn');
+  document.getElementById('intro-powered').innerHTML = t('powered');
+
+  // Screen 2: Setup
+  document.getElementById('setup-step-badge').textContent = t('setupStep');
+  document.getElementById('setup-title').textContent = t('setupTitle');
+  document.getElementById('setup-sub').textContent = t('setupSub');
+  document.getElementById('btn-setup-back').textContent = t('backBtn');
+
+  // Screen 3: Sim Main Sidebar Labels
+  document.getElementById('lbl-month-panel').textContent = t('month');
+  document.getElementById('lbl-cash').textContent = t('cash');
+  document.getElementById('lbl-kpi-rev').textContent = t('revenue');
+  document.getElementById('lbl-kpi-costs').textContent = t('costs');
+  document.getElementById('lbl-kpi-eff').textContent = t('efficiency');
+  document.getElementById('lbl-kpi-csat').textContent = t('csat');
+  document.getElementById('lbl-kpi-team').textContent = t('team');
+  document.getElementById('lbl-maturity-title').textContent = t('maturity');
+  document.getElementById('lbl-mat-pers').textContent = t('personalMgmt');
+  document.getElementById('lbl-mat-team').textContent = t('teamMgmt');
+  document.getElementById('lbl-mat-strat').textContent = t('stratMgmt');
+
+  // Tab Buttons
+  document.getElementById('tab-dash-btn').textContent = t('tabDash');
+  document.getElementById('tab-dec-btn').textContent = t('tabDec');
+  document.getElementById('tab-log-btn').textContent = t('tabLog');
+
+  // Screen 4: End Scene Labels
+  document.getElementById('lbl-end-cash').textContent = t('finalCash');
+  document.getElementById('lbl-end-avgmat').textContent = t('avgMaturity');
+  document.getElementById('txt-retry-btn').textContent = t('retryBtn');
+  
+  // Speech Bubble initial translation
+  const bubbleText = document.getElementById('speech-bubble-text');
+  if (bubbleText) {
+    bubbleText.innerHTML = lang === 'ar' 
+      ? '💡 انقر على العناصر لتسيير شركتك!' 
+      : '💡 Cliquez sur les éléments pour gérer votre entreprise !';
+  }
+}
+
+// ==========================================================================
+// Navigation & Views
+// ==========================================================================
+function showScreen(screenId) {
+  const screens = ['screen-intro', 'screen-setup', 'screen-sim', 'screen-end'];
+  screens.forEach(id => {
+    document.getElementById(id).style.display = id === screenId ? (id === 'screen-sim' ? 'grid' : 'flex') : 'none';
+  });
+}
+
+function selectTab(tabId) {
+  activeTab = tabId;
+  const tabs = ['dash', 'dec', 'log'];
+  tabs.forEach(id => {
+    const btn = document.getElementById(`tab-${id}-btn`);
+    const view = document.getElementById(`tab-${id}-view`);
+    if (id === tabId) {
+      btn.classList.add('active');
+      view.style.display = 'block';
+    } else {
+      btn.classList.remove('active');
+      view.style.display = 'none';
+    }
+  });
+  sfx.playClick();
+  renderGameView();
+}
+
+// ==========================================================================
+// Setup Industry Grid Renderer
+// ==========================================================================
+function buildIndustrySetupGrid() {
+  const grid = document.getElementById('industry-grid');
+  grid.innerHTML = '';
+
+  INDUSTRIES.forEach(ind => {
+    const card = document.createElement('article');
+    card.className = 'industry-card';
+    card.id = `ind-card-${ind.id}`;
+    card.setAttribute('aria-label', localText(ind.name));
+
+    card.innerHTML = `
+      <div class="ind-icon">${ind.icon}</div>
+      <h3 class="ind-name">${localText(ind.name)}</h3>
+      <p class="ind-tagline">${localText(ind.tagline)}</p>
+      <p class="ind-sit">${localText(ind.initialSit)}</p>
+    `;
+
+    card.addEventListener('click', () => {
+      sfx.playClick();
+      startGame(ind.id);
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+// ==========================================================================
+// Game Engine Loops & State Mutations
+// ==========================================================================
+function startGame(industryId) {
+  const ind = INDUSTRIES.find(i => i.id === industryId);
+  S = {
+    ind,
+    month: 1,
+    cash: ind.startCash,
+    rev: ind.baseRevenue,
+    costs: ind.baseCosts,
+    csat: ind.baseCSAT,
+    eff: ind.baseEff,
+    headcount: ind.headcount,
+    mat: { personal: 1, team: 1, strat: 1 },
+    decisionsCount: 0,
+    usedDecisions: new Set(),
+    usedEvts: [],
+    activeEvt: null,
+    feedback: null,
+    logs: [
+      { type: 'sys', text: { ar: `▶ بداية المحاكاة — ${ind.name.ar}`, fr: `▶ Début de la simulation — ${ind.name.fr}` }, m: 1 },
+      { type: 'sit', text: ind.initialSit, m: 1 }
+    ]
+  };
+
+  activeTab = 'dash';
+  loadNextEvent();
+  
+  const tabs = ['dash', 'dec', 'log'];
+  tabs.forEach(id => {
+    const btn = document.getElementById(`tab-${id}-btn`);
+    const view = document.getElementById(`tab-${id}-view`);
+    if (id === 'dash') {
+      btn.classList.add('active');
+      view.style.display = 'block';
+    } else {
+      btn.classList.remove('active');
+      view.style.display = 'none';
+    }
+  });
+
+  showScreen('screen-sim');
+}
+
+function loadNextEvent() {
+  const pool = EVENTS[S.ind.id];
+  let available = pool.filter(e => !S.usedEvts.includes(e.id));
+  
+  // Recycle events if all have been used
+  if (available.length === 0) {
+    S.usedEvts = [];
+    available = pool;
+  }
+
+  S.activeEvt = available[Math.floor(Math.random() * available.length)];
+  S.usedEvts.push(S.activeEvt.id);
+  S.feedback = null;
+
+  // Add event to history log
+  S.logs.push({
+    type: 'evt',
+    m: S.month,
+    icon: S.activeEvt.icon,
+    text: S.activeEvt.title,
+    evtType: S.activeEvt.type
+  });
+
+  if (S.activeEvt.type === 'crisis') {
+    sfx.playWarning();
+  } else {
+    sfx.playClick();
+  }
+
+  renderGameView();
+}
+
+function processDecision(decId) {
+  if (!S.activeEvt || S.feedback) return;
+
+  const dec = DECISIONS[S.ind.id].find(d => d.id === decId);
+  if (!dec) return;
+
+  S.decisionsCount++;
+  S.usedDecisions.add(dec.id);
+
+  // Apply math effects: Decision Effects + Event Effects combined
+  const ef = dec.efx;
+  const ev = S.activeEvt.efx;
+
+  // 1. Apply Decision direct changes
+  if (ef.cash) S.cash = Math.max(0, S.cash + ef.cash);
+  if (ef.revenue) S.rev = Math.max(0, S.rev + ef.revenue);
+  if (ef.costs) S.costs = Math.max(0, S.costs + (ef.costs || 0));
+  if (ef.eff) S.eff = clamp(S.eff + ef.eff, 0, 100);
+  if (ef.csat) S.csat = clamp(S.csat + ef.csat, 0, 100);
+
+  // 2. Apply Event Changes mitigated by organizational growth (e.g. 50% discount to bad effects if positive decision is taken)
+  const mitigation = 0.55;
+  if (ev.cash) S.cash = Math.max(0, S.cash + Math.round(ev.cash * mitigation));
+  if (ev.revenue) S.rev = Math.max(0, S.rev + Math.round(ev.revenue * mitigation));
+  if (ev.costs) S.costs = Math.max(0, S.costs + Math.round((ev.costs || 0) * mitigation));
+  if (ev.eff) S.eff = clamp(S.eff + Math.round(ev.eff * mitigation), 0, 100);
+  if (ev.csat) S.csat = clamp(S.csat + Math.round(ev.csat * mitigation), 0, 100);
+
+  // 3. Apply maturity domain increases
+  if (dec.mat) {
+    const domain = dec.mat.dom;
+    S.mat[domain] = clamp(S.mat[domain] + dec.mat.d, 1, 5);
+  }
+
+  // Generate logs entry
+  S.logs.push({
+    type: 'dec',
+    m: S.month,
+    icon: dec.icon,
+    text: dec.lbl
+  });
+
+  // Collect net effects for display in the feedback popup
+  const netCash = (ef.cash || 0) + Math.round((ev.cash || 0) * mitigation);
+  const netEff = (ef.eff || 0) + Math.round((ev.eff || 0) * mitigation);
+  const netCsat = (ef.csat || 0) + Math.round((ev.csat || 0) * mitigation);
+
+  S.feedback = {
+    decTitle: dec.lbl,
+    decIcon: dec.icon,
+    lesson: S.activeEvt.lesson,
+    effects: [
+      { name: t('cash'), val: netCash, isCurrency: true },
+      { name: t('efficiency'), val: netEff, suffix: '%' },
+      { name: t('csat'), val: netCsat, suffix: '%' }
+    ]
+  };
+
+  sfx.playCoin();
+  showFeedbackModal();
+}
+
+function showFeedbackModal() {
+  const overlay = document.getElementById('feedback-overlay');
+  const icon = document.getElementById('feedback-modal-icon');
+  const title = document.getElementById('feedback-modal-title');
+  const lesson = document.getElementById('feedback-modal-lesson');
+  const effectsContainer = document.getElementById('feedback-modal-effects');
+
+  icon.textContent = S.feedback.decIcon;
+  title.textContent = localText(S.feedback.decTitle);
+  lesson.textContent = localText(S.feedback.lesson);
+
+  effectsContainer.innerHTML = '';
+  S.feedback.effects.forEach(eff => {
+    if (eff.val === 0) return;
+    const badge = document.createElement('div');
+    badge.className = `effect-badge ${eff.val > 0 ? 'pos' : 'neg'}`;
+    
+    let formattedVal = eff.val > 0 ? `+` : ``;
+    if (eff.isCurrency) {
+      formattedVal += formatDZD(eff.val);
+    } else {
+      formattedVal += eff.val + (eff.suffix || '');
+    }
+
+    badge.innerHTML = `
+      <strong>${formattedVal}</strong>
+      <span class="effect-name">${eff.name}</span>
+    `;
+    effectsContainer.appendChild(badge);
+  });
+
+  overlay.classList.add('show');
+}
+
+function closeFeedbackModal() {
+  document.getElementById('feedback-overlay').classList.remove('show');
+  
+  // Calculate End-of-Month financials
+  const profit = S.rev - S.costs;
+  S.cash = Math.max(0, S.cash + profit);
+
+  // System log for monthly calculation
+  S.logs.push({
+    type: 'sys',
+    m: S.month,
+    text: {
+      ar: ` نهاية الشهر — الربح: ${formatDZD(profit)} | الرصيد الحالي: ${formatDZD(S.cash)}`,
+      fr: ` Fin du mois — Résultat : ${formatDZD(profit)} | Solde final : ${formatDZD(S.cash)}`
+    }
+  });
+
+  // Check Game State transitions (Win / Lose)
+  if (S.cash <= 0) {
+    endGame(false);
+  } else if (S.month >= 16) {
+    endGame(true);
+  } else {
+    S.month++;
+    loadNextEvent();
+  }
+}
+
+function endGame(isVictory) {
+  showScreen('screen-end');
+  const container = document.getElementById('screen-end');
+  
+  const endIcon = document.getElementById('end-icon');
+  const endTitle = document.getElementById('end-title');
+  const endDesc = document.getElementById('end-desc');
+  const endQuote = document.getElementById('end-quote');
+
+  const finalCashVal = document.getElementById('val-end-cash');
+  const avgMaturityVal = document.getElementById('val-end-avgmat');
+
+  const reflectList = document.getElementById('reflect-list');
+
+  // Math for Average Maturity
+  const avgMaturity = ((S.mat.personal + S.mat.team + S.mat.strat) / 3).toFixed(1);
+
+  finalCashVal.textContent = formatDZD(S.cash);
+  avgMaturityVal.textContent = `${avgMaturity} / 5`;
+
+  if (isVictory) {
+    container.className = 'screen-end win';
+    endIcon.textContent = '🏆';
+    endTitle.textContent = t('winTitle');
+    endDesc.textContent = localText(S.ind.win);
+    endQuote.textContent = t('winQuote');
+    sfx.playWin();
+  } else {
+    container.className = 'screen-end over';
+    endIcon.textContent = '💀';
+    endTitle.textContent = t('overTitle');
+    endDesc.textContent = t('overDesc');
+    endQuote.textContent = t('quote');
+    sfx.playGameOver();
+  }
+
+  // Reflect Questions
+  reflectList.innerHTML = '';
+  const listItems = LANGUAGES[lang].reflectItems;
+  listItems.forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = item;
+    reflectList.appendChild(li);
+  });
+}
+
+// ==========================================================================
+// GUI Render Update Loop
+// ==========================================================================
+function renderGameView() {
+  if (!S) return;
+
+  // 1. Update Month Header
+  document.getElementById('month-badge-val').textContent = `${S.month} / 16`;
+
+  // 2. Update Finance Stats
+  const cashEl = document.getElementById('val-cash');
+  cashEl.textContent = formatDZD(S.cash);
+  
+  const netProfit = S.rev - S.costs;
+  if (netProfit >= 0) {
+    cashEl.className = 'stat-box-value positive';
+  } else {
+    cashEl.className = 'stat-box-value negative';
+  }
+
+  // 3. Update Bar KPIs (Count, Fill & Color style)
+  const updateBar = (idVal, idFill, value, maxVal = 100, isDinar = false) => {
+    const elVal = document.getElementById(idVal);
+    const elFill = document.getElementById(idFill);
+    
+    elVal.textContent = isDinar ? formatDZD(value) : `${value}%`;
+    const percentage = clamp((value / maxVal) * 100, 0, 100);
+    elFill.style.width = `${percentage}%`;
+
+    // Visual feedback color changes
+    elFill.className = 'kpi-fill';
+    if (percentage < 45) {
+      elFill.classList.add('danger');
+    } else if (percentage < 65) {
+      elFill.classList.add('warning');
+    } else if (idFill.includes('rev')) {
+      elFill.classList.add('accent');
+    }
+  };
+
+  updateBar('val-rev', 'fill-rev', S.rev, 10000000, true);
+  updateBar('val-costs', 'fill-costs', S.costs, 10000000, true);
+  updateBar('val-eff', 'fill-eff', S.eff);
+  updateBar('val-csat', 'fill-csat', S.csat);
+
+  // 4. Team size text
+  document.getElementById('val-team').textContent = `${S.headcount} ${lang === 'ar' ? 'شخص' : 'membres'}`;
+
+  // 5. Update Maturity Stars
+  const renderStars = (containerId, valId, score) => {
+    const container = document.getElementById(containerId);
+    const valueText = document.getElementById(valId);
+    
+    valueText.textContent = `${score} (${t('matLabels')[score]})`;
+    container.innerHTML = '';
+    
+    for (let i = 1; i <= 5; i++) {
+      const star = document.createElement('span');
+      star.className = `star ${i <= score ? 'active' : ''}`;
+      star.textContent = '★';
+      container.appendChild(star);
+    }
+  };
+
+  renderStars('stars-mat-pers', 'val-mat-pers', S.mat.personal);
+  renderStars('stars-mat-team', 'val-mat-team', S.mat.team);
+  renderStars('stars-mat-strat', 'val-mat-strat', S.mat.strat);
+
+  // 6. Calculate & Render Bottlenecks
+  const warningPanel = document.getElementById('bottlenecks-panel');
+  const warningContent = document.getElementById('bottlenecks-content');
+  const bottlenecks = [];
+
+  if (S.eff < 55) {
+    bottlenecks.push(lang === 'ar' ? 'فوضى تشغيلية (نجاعة ضعيفة)' : 'Chaos opérationnel (efficacité basse)');
+  }
+  if (S.csat < 60) {
+    bottlenecks.push(lang === 'ar' ? 'تدهور خدمة العملاء' : 'Dégradation du service client');
+  }
+  if (S.mat.personal === 1) {
+    bottlenecks.push(lang === 'ar' ? 'المدير غارق في المهام اليومية' : 'Dirigeant submergé par le quotidien');
+  }
+  if (S.mat.team === 1 && S.headcount > 10) {
+    bottlenecks.push(lang === 'ar' ? 'غياب التنسيق والمسؤوليات بالفريق' : 'Manque de rôles clairs dans l\'équipe');
+  }
+
+  if (bottlenecks.length > 0) {
+    warningPanel.style.display = 'flex';
+    warningContent.innerHTML = bottlenecks.map(b => `<div>• ${b}</div>`).join('');
+  } else {
+    warningPanel.style.display = 'none';
+  }
+
+  // 7. Render Active Tab view contents
+  if (activeTab === 'dash') {
+    renderDashboardTab();
+  } else if (activeTab === 'dec') {
+    renderDecisionsTab();
+  } else if (activeTab === 'log') {
+    renderLogTab();
+  }
+
+  // 8. Render the Living 2.5D Workspace
+  renderWorkspace();
+}
+
+// ==========================================================================
+// Chta Wisdom Data & Workspace Helpers
+// ==========================================================================
+const CHTA_WISDOM = [
+  {
+    ar: "«التحول الحقيقي ليس في رقم الأعمال، هو في الأنظمة التي تجعل الشركة تمشي بدونك.»",
+    fr: "«La vraie transformation ne réside pas dans le CA, mais dans les systèmes qui font tourner l'entreprise sans vous.»"
+  },
+  {
+    ar: "«الحلول الارتجالية تصلح الأعراض، لا الأسباب. الشركة تحتاج أنظمة لا بطولات.»",
+    fr: "«Les solutions improvisées traitent les symptômes, pas les causes. L'entreprise a besoin de systèmes, pas d'actes héroïques.»"
+  },
+  {
+    ar: "«النمو السريع بدون هيكلة هو أسرع طريق للإفلاس. نظّم أولاً، ثم توسّع.»",
+    fr: "«Une croissance rapide sans structure est le chemin le plus court vers la faillite. Organisez d'abord, développez ensuite.»"
+  },
+  {
+    ar: "«إذا كنت أنت المحرّك الوحيد لكل قرار، فشركتك هي مجرد وظيفة متعبة تملكها.»",
+    fr: "«Si vous êtes le seul moteur de chaque décision, votre entreprise n'est qu'un emploi fatigant que vous possédez.»"
+  },
+  {
+    ar: "«التوثيق وكتابة الإجراءات يحرر عقلك وعقول موظفيك للإبداع الحقيقي.»",
+    fr: "«Documenter et écrire les processus libère votre esprit et celui de vos collaborateurs pour la vraie créativité.»"
+  },
+  {
+    ar: "«الزبون يشتري نظاماً موثوقاً للخدمة، وليس فقط وعوداً وحماساً مؤقتاً.»",
+    fr: "«Le client achète un système de service fiable, pas seulement des promesses et de l'enthousiasme temporaire.»"
+  },
+  {
+    ar: "«تفويض المهام بدون أدوات لمراقبة النتائج هو استقالة وليس تفويضاً.»",
+    fr: "«Déléguer des tâches sans outils de contrôle des résultats est une démission, pas une délégation.»"
+  }
+];
+
+function showSpeech(text) {
+  const body = document.getElementById('speech-bubble-text');
+  if (body) {
+    body.innerHTML = text;
+    body.style.animation = 'none';
+    void body.offsetHeight; // trigger reflow
+    body.style.animation = 'bubblePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+  }
+}
+
+function renderWorkspace() {
+  const room = document.getElementById('workspace-room');
+  if (!room) return;
+
+  // 1. Set industry room layout class
+  room.className = 'workspace-room';
+  room.classList.add(`room-${S.ind.id}`);
+
+  // 2. Set maturity classes for physical changes
+  room.classList.add(`mat-pers-${S.mat.personal}`);
+  room.classList.add(`mat-team-${S.mat.team}`);
+  room.classList.add(`mat-strat-${S.mat.strat}`);
+
+  // 3. Set owner-alert if stressed/burnt out
+  if (S.mat.personal === 1) {
+    room.classList.add('owner-alert');
+  }
+
+  // 4. Update owner sweat drop / dizziness bubble
+  const deskAsset = document.getElementById('asset-desk');
+  if (deskAsset) {
+    // Remove any existing stress bubbles
+    const oldBubble = deskAsset.querySelector('.worker-bubble');
+    if (oldBubble) oldBubble.remove();
+
+    if (S.mat.personal === 1) {
+      const bubble = document.createElement('div');
+      bubble.className = 'worker-bubble';
+      bubble.textContent = lang === 'ar' ? '🗯️ غارق!' : '🗯️ Submergé!';
+      deskAsset.appendChild(bubble);
+    }
+  }
+
+  // 5. Toggle ERP Server Rack visibility
+  const serverAsset = document.getElementById('asset-server');
+  if (serverAsset) {
+    const hasErp = S.usedDecisions.has('bd4') || S.usedDecisions.has('id2') || S.usedDecisions.has('rd3') || S.usedDecisions.has('td5');
+    if (hasErp) {
+      serverAsset.classList.add('show');
+    } else {
+      serverAsset.classList.remove('show');
+    }
+  }
+
+  // 6. Render workers dynamically in the layer
+  const workersLayer = document.getElementById('workers-layer');
+  if (workersLayer) {
+    workersLayer.innerHTML = '';
+
+    const WORKER_POSITIONS = [
+      { left: '48%', bottom: '15%' },
+      { left: '60%', bottom: '18%' },
+      { left: '72%', bottom: '16%' },
+      { left: '54%', bottom: '28%' },
+      { left: '66%', bottom: '32%' },
+      { left: '78%', bottom: '26%' },
+      { left: '84%', bottom: '35%' },
+      { left: '42%', bottom: '30%' }
+    ];
+
+    const numWorkers = Math.min(8, S.headcount);
+    
+    // Check stress indicators
+    let stressText = '';
+    if (S.eff < 55) {
+      stressText = lang === 'ar' ? '🗯️ فوضى!' : '🗯️ Chaos!';
+    } else if (S.csat < 60) {
+      stressText = lang === 'ar' ? '🗯️ شكاوى!' : '🗯️ Client!';
+    }
+
+    for (let i = 0; i < numWorkers; i++) {
+      const worker = document.createElement('div');
+      worker.className = `worker-avatar worker-${S.ind.id}`;
+      
+      const pos = WORKER_POSITIONS[i % WORKER_POSITIONS.length];
+      worker.style.left = pos.left;
+      worker.style.bottom = pos.bottom;
+
+      // Add bounce-in delay
+      worker.style.animationDelay = `${i * 0.15}s`;
+
+      // Stress bubble above individual worker heads
+      if (stressText) {
+        const bubble = document.createElement('div');
+        bubble.className = 'worker-bubble';
+        bubble.textContent = stressText;
+        worker.appendChild(bubble);
+      }
+
+      workersLayer.appendChild(worker);
+    }
+  }
+}
+
+function renderDashboardTab() {
+  const card = document.getElementById('event-card');
+  card.className = `event-card ${S.activeEvt.type}`;
+
+  const buttonText = lang === 'ar' ? 'اتخاذ قرار الرد ←' : 'Prendre une décision ←';
+
+  card.innerHTML = `
+    <div class="event-header">
+      <div class="event-title-group">
+        <div class="event-icon">${S.activeEvt.icon}</div>
+        <h3 class="event-title">${localText(S.activeEvt.title)}</h3>
+      </div>
+      <span class="event-type-badge">${localText(S.activeEvt.urgency) || S.activeEvt.type}</span>
+    </div>
+    <p class="event-desc">${localText(S.activeEvt.desc)}</p>
+    <div class="event-cta">
+      <span>💡</span>
+      <span id="event-cta-msg">${t('ctaDec')}</span>
+    </div>
+  `;
+}
+
+function renderDecisionsTab() {
+  const grid = document.getElementById('decisions-grid');
+  grid.innerHTML = '';
+
+  const list = DECISIONS[S.ind.id];
+  list.forEach(dec => {
+    const card = document.createElement('article');
+    card.className = 'decision-card';
+    card.id = `dec-card-${dec.id}`;
+
+    // Highlight is decision is already bought / implemented
+    const isBought = S.usedDecisions.has(dec.id);
+    if (isBought) {
+      card.style.opacity = '0.5';
+      card.style.cursor = 'not-allowed';
+      card.style.pointerEvents = 'none';
+      card.style.borderColor = 'transparent';
+    }
+
+    const domainName = dec.mat ? t(dec.mat.dom + 'Mgmt') : '';
+    const matLabel = dec.mat ? t('maturityImpact').replace('{dom}', domainName).replace('{val}', dec.mat.d) : '';
+
+    card.innerHTML = `
+      <div class="decision-header">
+        <div class="decision-lbl-group">
+          <div class="decision-icon">${dec.icon}</div>
+          <h4 class="decision-lbl">${localText(dec.lbl)}</h4>
+        </div>
+        <span class="decision-cost">${isBought ? '✓' : formatDZD(dec.cost)}</span>
+      </div>
+      <p class="decision-desc">${localText(dec.short)}</p>
+      <div class="decision-impact">
+        <span class="risk-badge ${dec.risk}">${dec.risk}</span>
+        <span>${matLabel}</span>
+      </div>
+    `;
+
+    if (!isBought) {
+      card.addEventListener('click', () => {
+        // Validate if company has enough cash to make this decision
+        if (S.cash < dec.cost) {
+          sfx.playWarning();
+          alert(lang === 'ar' ? 'الخزينة غير كافية لتمويل هذا النظام!' : 'Trésorerie insuffisante pour financer ce système !');
+          return;
+        }
+        processDecision(dec.id);
+      });
+    }
+
+    grid.appendChild(card);
+  });
+}
+
+function renderLogTab() {
+  const timeline = document.getElementById('timeline-log');
+  timeline.innerHTML = '';
+
+  S.logs.forEach(log => {
+    const item = document.createElement('div');
+    item.className = `timeline-item ${log.type}`;
+
+    let badgeText = '';
+    if (log.type === 'sys') badgeText = t('systemLabel');
+    else if (log.type === 'sit') badgeText = t('sitLabel');
+    else if (log.type === 'evt') badgeText = t('eventLabel');
+    else if (log.type === 'dec') badgeText = t('decisionLabel');
+
+    item.innerHTML = `
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-meta">
+          <span>${badgeText} (${log.icon || 'ℹ️'})</span>
+          <span>${t('monthShort')} ${log.m}</span>
+        </div>
+        <div class="timeline-text">${localText(log.text) || log.text}</div>
+      </div>
+    `;
+
+    timeline.appendChild(item);
+  });
+}
+
+// ==========================================================================
+// Initialization & Listeners Setup
+// ==========================================================================
+function init() {
+  // Setup language switcher
+  const btnLang = document.getElementById('btn-lang');
+  btnLang.addEventListener('click', () => {
+    lang = lang === 'ar' ? 'fr' : 'ar';
+    sfx.playClick();
+    updateStaticTranslations();
+    buildIndustrySetupGrid();
+    if (S) {
+      renderGameView();
+    }
+  });
+
+  // Setup sound effects switcher
+  const btnSound = document.getElementById('btn-sound');
+  btnSound.addEventListener('click', () => {
+    sfx.enabled = !sfx.enabled;
+    if (sfx.enabled) {
+      btnSound.classList.add('active');
+      btnSound.textContent = '🔊';
+      sfx.playClick();
+    } else {
+      btnSound.classList.remove('active');
+      btnSound.textContent = '🔇';
+    }
+  });
+
+  // Start Button Screen 1
+  document.getElementById('btn-start').addEventListener('click', () => {
+    sfx.playClick();
+    buildIndustrySetupGrid();
+    showScreen('screen-setup');
+  });
+
+  // Back Button Screen 2
+  document.getElementById('btn-setup-back').addEventListener('click', () => {
+    sfx.playClick();
+    showScreen('screen-intro');
+  });
+
+  // Sim Tab switches
+  document.getElementById('tab-dash-btn').addEventListener('click', () => selectTab('dash'));
+  document.getElementById('tab-dec-btn').addEventListener('click', () => selectTab('dec'));
+  document.getElementById('tab-log-btn').addEventListener('click', () => selectTab('log'));
+
+  // Feedback Modal closing
+  document.getElementById('btn-feedback-close').addEventListener('click', () => {
+    sfx.playClick();
+    closeFeedbackModal();
+  });
+
+  // End Scene Retry button
+  document.getElementById('btn-retry').addEventListener('click', () => {
+    sfx.playClick();
+    showScreen('screen-setup');
+  });
+
+  // Workspace Object Click Listeners
+  const deskAsset = document.getElementById('asset-desk');
+  if (deskAsset) {
+    deskAsset.addEventListener('click', () => {
+      if (!S) return;
+      selectTab('dec');
+    });
+  }
+
+  const cabinetAsset = document.getElementById('asset-cabinet');
+  if (cabinetAsset) {
+    cabinetAsset.addEventListener('click', () => {
+      if (!S) return;
+      selectTab('log');
+    });
+  }
+
+  const safeAsset = document.getElementById('asset-safe');
+  if (safeAsset) {
+    safeAsset.addEventListener('click', () => {
+      if (!S) return;
+      sfx.playCoin();
+      const profit = S.rev - S.costs;
+      const profitStr = profit >= 0 ? `+${formatDZD(profit)}` : `${formatDZD(profit)}`;
+      const msg = lang === 'ar'
+        ? `💰 <strong>الخزينة:</strong> ${formatDZD(S.cash)} | <strong>الأداء الشهري:</strong> ${profitStr}`
+        : `💰 <strong>Trésorerie:</strong> ${formatDZD(S.cash)} | <strong>Résultat mensuel:</strong> ${profitStr}`;
+      showSpeech(msg);
+    });
+  }
+
+  const coffeeAsset = document.getElementById('asset-coffee');
+  if (coffeeAsset) {
+    coffeeAsset.addEventListener('click', () => {
+      if (!S) return;
+      sfx.playClick();
+      const quoteObj = CHTA_WISDOM[Math.floor(Math.random() * CHTA_WISDOM.length)];
+      const quote = quoteObj[lang];
+      showSpeech(`👴 <strong>سي عبد المالك:</strong> ${quote}`);
+    });
+  }
+
+  // Perform Initial Load Translation setup
+  updateStaticTranslations();
+  showScreen('screen-intro');
+}
+
+// Kick off game configuration
+document.addEventListener('DOMContentLoaded', init);
+
+
+
+</script>
+</body>
+</html>
